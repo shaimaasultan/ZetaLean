@@ -45,9 +45,11 @@ lake env lean -o .lake/build/lib/lean/ZetaGrowth.olean ZetaGrowth.lean
 if errorlevel 1 exit /b %ERRORLEVEL%
 lake env lean -o .lake/build/lib/lean/ZetaZeros.olean ZetaZeros.lean
 if errorlevel 1 exit /b %ERRORLEVEL%
-lake env lean ZetaContour.lean
+lake env lean -o .lake/build/lib/lean/ZetaContour.olean ZetaContour.lean
 if errorlevel 1 exit /b %ERRORLEVEL%
 lake env lean -o .lake/build/lib/lean/ZetaLogDeriv.olean ZetaLogDeriv.lean
 if errorlevel 1 exit /b %ERRORLEVEL%
-lake env lean ZetaResidue.lean
+lake env lean -o .lake/build/lib/lean/ZetaResidue.olean ZetaResidue.lean
+if errorlevel 1 exit /b %ERRORLEVEL%
+lake env lean ZetaExplicit.lean
 exit /b %ERRORLEVEL%

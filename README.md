@@ -60,6 +60,8 @@ The development uses the product in the Python code directly. It does not establ
 
 [ZetaResidue.lean](ZetaResidue.lean) proves step A3.3. Mathlib has Cauchy's theorem for rectangles but no residue theorem. **rectInt_inv** computes ∮ dz/(z − a) = 2πi around a rectangle from branches of the logarithm, and **rect_residue** subtracts principal parts and applies Cauchy's theorem to the rest. (s − 1)ζ(s) and W_h are shown to be entire, and **zeta_rect** gives, for the rectangle with corners −1/2 − iT₁ and 2 + iT₂ between zero-free heights, ∮ −ζ′/ζ(s) W_h(s − 1/2) e^((s−1/2)t) ds = 2πi (W_h(1/2) e^(t/2) − Σ_ρ m_ρ W_h(ρ − 1/2) e^((ρ−1/2)t)), summed over the zeros inside with multiplicity.
 
+[ZetaExplicit.lean](ZetaExplicit.lean) proves step A3.4 and completes A3. Along zero-free heights T → ±∞ the horizontal sides vanish (**horiz_tendsto**), the line Re s = 2 gives 2π·primeSum by A3.1 (**right_line**), and the zero sums converge to `signal h zeroMult` because the zero coefficients are absolutely summable. **explicit_formula** gives, for every t, discrepancy − signal = −(2π)⁻¹ ∫ (−ζ′/ζ)(s) W_h(s − 1/2) e^((s−1/2)t) dy on s = −1/2 + iy, and **left_bound** makes that integral O(e^(−t)). So **contourData** proves `ContourData h zeroMult` for every h > 0 with no hypotheses, and **edge_subexp_iff_rh** states `Subexp h (edge h) ↔ RiemannHypothesis` outright. That equivalence does not prove RH: the edge estimate is still open, and it is equivalent to RH.
+
 [Proof checklist](LEAN_CHECKLIST.md) tracks completed results, conditional theorems, open analytic assumptions and the next contraction estimate. Its declaration index links to the Lean sources.
 
 ## What would prove the Riemann Hypothesis?
@@ -83,17 +85,19 @@ The script uses the workspace toolchain in tmp\leancheck when present. With a fr
     lake exe cache get Mathlib.Analysis.Fourier.Inversion Mathlib.Analysis.SpecialFunctions.ImproperIntegrals Mathlib.NumberTheory.LSeries.Dirichlet
     lake exe cache get Mathlib.Analysis.Complex.Schwarz Mathlib.Analysis.Complex.HasPrimitives Mathlib.Analysis.Calculus.LogDeriv
     lake exe cache get Mathlib.Analysis.Complex.CauchyIntegral Mathlib.Analysis.Complex.RemovableSingularity
+    lake exe cache get Mathlib.Analysis.SpecialFunctions.JapaneseBracket Mathlib.MeasureTheory.Integral.IntegralEqImproper
     lake build PrimeScale PowerPairs GammaCells
     lake env lean PrimeLoss.lean
     lake env lean GammaMismatch.lean
     lake env lean AnalyticInputs.lean
     lake env lean ZetaGrowth.lean
     lake env lean -o .lake/build/lib/lean/ZetaZeros.olean ZetaZeros.lean
-    lake env lean ZetaContour.lean
+    lake env lean -o .lake/build/lib/lean/ZetaContour.olean ZetaContour.lean
     lake env lean -o .lake/build/lib/lean/ZetaLogDeriv.olean ZetaLogDeriv.lean
-    lake env lean ZetaResidue.lean
+    lake env lean -o .lake/build/lib/lean/ZetaResidue.olean ZetaResidue.lean
+    lake env lean ZetaExplicit.lean
 
-Lean and mathlib are pinned to v4.24.0. The twenty-four files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input, 5 growth, 6 zero-count, 4 contour, 8 log-derivative and 6 residue axiom reports. Each should list only propext, Classical.choice and Quot.sound.
+Lean and mathlib are pinned to v4.24.0. The twenty-five files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input, 5 growth, 6 zero-count, 4 contour, 8 log-derivative, 6 residue and 9 explicit-formula axiom reports. Each should list only propext, Classical.choice and Quot.sound.
 
 ## Local sources
 

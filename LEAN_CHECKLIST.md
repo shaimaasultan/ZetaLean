@@ -17,7 +17,7 @@ A checked box records the statement described beside it. **Conditional** means L
 - [ ] Formalize the eventual nonvanishing and opposite alignment at the reference width. [Written relative alignment and support obstruction](OuterFold.md)
 - [ ] **P2-F. From three modes to full energy.** Control the omitted frequencies and the change of cell and kernel widths. Derive `Subexp d (FullPowers.edge d)`, or prove that estimate directly. A contraction as the kernel widens does not by itself bound the finer scale.
 - [ ] **P3-F. Formalize the remaining pole argument.** Supply `riemannZeta (1/2) ≠ 0` to `full_log_regular` and formalize the Euler product differentiation and identification of the continued transform. This checks removal of a specific pole, not contraction.
-- [ ] **P4-F. Complete the all-power implication.** With A1–A3 and the subexponential edge estimate, apply `FullPowers.edge_implies_rh`. A4 is unnecessary on this route.
+- [ ] **P4-F. Complete the all-power implication.** A1–A3 are proved, so [`edge_subexp_iff_rh`](ZetaExplicit.lean#L514) states `Subexp h (edge h) ↔ RiemannHypothesis` with no other hypothesis. What remains is the subexponential edge estimate itself, which is equivalent to RH. A4 is unnecessary on this route.
 
 ### Alternative prime-only route
 
@@ -50,12 +50,12 @@ These items can proceed independently of P1–P4. See [ArithmeticEnergy.md](Arit
   - [x] **A2.2** Polynomial growth: $|\zeta(\sigma+it)|\le C_\delta(1+|t|)^2$ for $-1+\delta\le\sigma\le5$, $|t|\ge1$. [ZetaGrowth.lean](ZetaGrowth.lean) sums closed-form trapezoid errors for $x^{-s}$, continues ζ to $\Re s>-1$ off the real axis by the identity theorem and avoids Stirling. [`zeta_growth`](ZetaGrowth.lean#L339) · [`zeta_growth_strip`](ZetaGrowth.lean#L401) ($\sigma\ge-3/4$). The line $\Re s=-1$ is not reached, so A3.2 uses the line $\Re s=-1/2$.
   - [x] **A2.3** Local zero count: Jensen on the disc of radius $11/4$ centred at $2+iT$ gives at most $A+B\log(1+|T|)$ zeros, with multiplicity, in $0\le\Re s\le1$, $|\Im s-T|\le1$ for $|T|\ge4$. [`jensen_count`](ZetaZeros.lean#L33) · [`zero_count`](ZetaZeros.lean#L115)
   - [x] **A2.4** Sum over unit heights: zeros with $|\Im\rho|<4$ have bounded total multiplicity because the divisor of ζ has finite support on a compact set that avoids a disc around the pole, and each band $k\le|\Im\rho|<k+1$, $k\ge4$, contributes at most $2(A+B\log(k+2))/k^2$. [`low_zeros_bound`](ZetaZeros.lean#L218) · [`band_bound`](ZetaZeros.lean#L266) · [`mass`](ZetaZeros.lean#L311) · [`contour_of_tail`](ZetaZeros.lean#L407)
-- [ ] **A3. Contour remainder.** Formalize the transform, contour shift, residues and uniform tail estimate. Supply the hypotheses of `contour_of_left` or prove `Controlled d (discrepancy d - signal d m)` directly.
+- [x] **A3. Contour remainder.** Formalize the transform, contour shift, residues and uniform tail estimate. **Done:** `Theorem11.Explicit.contourData` proves `ContourData h zeroMult` for every $h>0$ with no hypotheses.
   Planned steps, reusing A2.2 and A2.3:
   - [x] **A3.1** Identify the kernel transform of $-\zeta'/\zeta$ on $\Re s=2$ with the prime-power sum: with $s=2+2\pi i\xi$, $\int(-\zeta'/\zeta)(s)W_h(s-1/2)e^{(s-1/2)t}\,d\xi=$ `primeSum h t`. [ZetaContour.lean](ZetaContour.lean) computes the Laplace transform of the triangle, inverts it by Fourier inversion on vertical lines and exchanges the von Mangoldt series with the integral. [`tri_laplace`](ZetaContour.lean#L124) · [`tri_inversion`](ZetaContour.lean#L243) · [`prime_line`](ZetaContour.lean#L341)
   - [x] **A3.2** Bounds for $\zeta'/\zeta$, by a Landau lemma built from Mathlib's Schwarz lemma (Borel–Carathéodory), primitives on discs and the maximum modulus principle, applied on discs of radius $11/4$ around $2+iT$ with A2.1–A2.3. The left line is $\Re s=-1/2$, inside the A2.2 region and still left of every nontrivial zero: $\|\zeta'/\zeta(-1/2+iv)\|\le C\log(2+|v|)$. Near every height $|T_0|\ge5$ there is a height $T$ with no zeros on $-1/2\le\Re s\le2$ and $\|\zeta'/\zeta\|\le C\log^2(1+|T_0|)$ there. [`borel_caratheodory`](ZetaLogDeriv.lean#L22) · [`factor_zeros`](ZetaLogDeriv.lean#L113) · [`landau`](ZetaLogDeriv.lean#L199) · [`zeta_local`](ZetaLogDeriv.lean#L433) · [`zeta_logDeriv_left`](ZetaLogDeriv.lean#L575) · [`zeta_logDeriv_heights`](ZetaLogDeriv.lean#L683)
   - [x] **A3.3** Residue theorem on the rectangle $-1/2\le\Re s\le2$, $-T_1\le\Im s\le T_2$ between zero-free heights: $\oint -\frac{\zeta'}{\zeta}(s)W_h(s-\tfrac12)e^{(s-1/2)t}ds=2\pi i\big(W_h(\tfrac12)e^{t/2}-\sum_\rho m_\rho W_h(\rho-\tfrac12)e^{(\rho-1/2)t}\big)$. Mathlib has Cauchy's theorem for rectangles; $\oint dz/(z-a)=2\pi i$ is computed from branches of $\log$, and the principal parts are subtracted using the factorization of $(s-1)\zeta(s)$. [`rectInt_inv`](ZetaResidue.lean#L60) · [`rect_residue`](ZetaResidue.lean#L214) · [`zetaE_analyticAt`](ZetaResidue.lean#L267) · [`weight_differentiable`](ZetaResidue.lean#L309) · [`zeta_rect`](ZetaResidue.lean#L380)
-  - [ ] **A3.4** Continuity of `signal h zeroMult`, the decomposition and the tail bound, then apply `contour_of_left`. From the line $\Re s=-1/2$ the remainder is $O(e^{-t})$ rather than $O(e^{-3t/2})$, so `contour_of_left` needs its exponent $3/2$ replaced by $1$ (`control_left` accepts any nonnegative exponent).
+  - [x] **A3.4** Let $T\to\pm\infty$ along the zero-free heights of A3.2. The horizontal sides vanish, the line $\Re s=2$ gives $2\pi$ `primeSum h t` by A3.1, and the zero sums converge to `signal h zeroMult` (its coefficients are absolutely summable by A2.4). This gives the explicit formula `discrepancy h t - signal h zeroMult t` $=-\frac1{2\pi}\int(-\zeta'/\zeta)(s)W_h(s-\tfrac12)e^{(s-1/2)t}dy$ on $s=-\tfrac12+iy$. That integral is $O(e^{-t})$, and `control_left` with exponent $1$ gives the tail. [`horiz_tendsto`](ZetaExplicit.lean#L192) · [`right_line`](ZetaExplicit.lean#L301) · [`left_bound`](ZetaExplicit.lean#L286) · [`signal_continuous`](ZetaExplicit.lean#L353) · [`explicit_formula`](ZetaExplicit.lean#L395) · [`contourData`](ZetaExplicit.lean#L502) · [`edge_subexp_iff_rh`](ZetaExplicit.lean#L514)
 - [ ] **A4. Higher prime powers.** Formalize the written prime-power estimate as `Controlled d (higherPowers d)`. This separate input is needed for the prime-only route. FullPowers.edge_subexp_iff bypasses it.
 - [ ] **A5. Assemble the final theorem.** Apply one proved implication using verified inputs and an unconditional arithmetic bound. Check the final theorem has type `RiemannHypothesis` with no remaining premises. Audit its axioms and run the full check script.
 
@@ -173,6 +173,7 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 - [x] **A3.1.** [ZetaContour.lean](ZetaContour.lean): prove the Re s = 2 integral of the kernel against $-\zeta'/\zeta$ is the prime-power sum (`prime_line`), the term $I_2=-Q_h$ of ArithmeticEnergy.md, Section 1.
 - [x] **A3.2.** [ZetaLogDeriv.lean](ZetaLogDeriv.lean): prove Landau's lemma for the logarithmic derivative (`landau`) and the two ζ′/ζ bounds the contour shift needs (`zeta_logDeriv_left`, `zeta_logDeriv_heights`).
 - [x] **A3.3.** [ZetaResidue.lean](ZetaResidue.lean): prove the residue theorem for $-\zeta'/\zeta\cdot W_h\cdot e^{zt}$ on rectangles between zero-free heights (`zeta_rect`).
+- [x] **A3.4.** [ZetaExplicit.lean](ZetaExplicit.lean): take the rectangle to the limit and prove the explicit formula (`explicit_formula`). **A3 is complete**: `contourData` proves `ContourData h zeroMult` unconditionally, and `edge_subexp_iff_rh` reduces RH to the edge estimate alone.
 
 ### Gamma calibration and joint mismatch
 
@@ -201,9 +202,9 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 
 ## Verification
 
-The source tree contains **24 modules, 1027 named theorems and lemmas, and 822 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
+The source tree contains **25 modules, 1050 named theorems and lemmas, and 831 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
 
-On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed. AnalyticInputs, ZetaGrowth, ZetaZeros, ZetaContour, ZetaLogDeriv and ZetaResidue were compiled the same day and their thirty-five axiom reports list only the same three axioms.
+On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed. AnalyticInputs, ZetaGrowth, ZetaZeros, ZetaContour, ZetaLogDeriv, ZetaResidue and ZetaExplicit were compiled the same day and their forty-four axiom reports list only the same three axioms.
 
 | Module | Named theorems and lemmas | Source axiom reports |
 |---|---:|---:|
@@ -231,7 +232,8 @@ On 16 December 2026, Lean compiled GammaMismatch against existing compiled depen
 | [ZetaContour](ZetaContour.lean) | 16 | 4 |
 | [ZetaLogDeriv](ZetaLogDeriv.lean) | 14 | 8 |
 | [ZetaResidue](ZetaResidue.lean) | 31 | 6 |
-| **Total** | **1027** | **822** |
+| [ZetaExplicit](ZetaExplicit.lean) | 23 | 9 |
+| **Total** | **1050** | **831** |
 
 ### Updating this checklist
 
@@ -564,5 +566,15 @@ Expand any module for links to its named theorems and lemmas in source order. Li
 - [`zetaE_eq`](ZetaResidue.lean#L259) · [`zetaE_eventuallyEq`](ZetaResidue.lean#L262) · [`zetaE_analyticAt`](ZetaResidue.lean#L267) · [`zetaE_eq_zero_iff`](ZetaResidue.lean#L280) · [`zetaE_order`](ZetaResidue.lean#L287) · [`weight_eq_dslope`](ZetaResidue.lean#L298)
 - [`weight_differentiable`](ZetaResidue.lean#L309) · [`phi_differentiable`](ZetaResidue.lean#L321) · [`dslope_phi_differentiable`](ZetaResidue.lean#L328) · [`zetaE_order_ne_top`](ZetaResidue.lean#L333) · [`zetaE_orderNat`](ZetaResidue.lean#L340) · [`logDeriv_zeta_split`](ZetaResidue.lean#L351)
 - [`zeta_rect`](ZetaResidue.lean#L380)
+
+</details>
+
+<details>
+<summary>ZetaExplicit.lean — 23 declarations</summary>
+
+- [`zeta_ne_zero_right`](ZetaExplicit.lean#L21) · [`logDeriv_right_bound`](ZetaExplicit.lean#L25) · [`phi_line`](ZetaExplicit.lean#L42) · [`norm_exp_line`](ZetaExplicit.lean#L48) · [`Gt_line_continuous`](ZetaExplicit.lean#L52) · [`right_integrable`](ZetaExplicit.lean#L64)
+- [`log_div_bound`](ZetaExplicit.lean#L81) · [`left_integrable`](ZetaExplicit.lean#L111) · [`weight_strip_bound`](ZetaExplicit.lean#L144) · [`log_sq_le`](ZetaExplicit.lean#L179) · [`horiz_tendsto`](ZetaExplicit.lean#L192) · [`left_pointwise`](ZetaExplicit.lean#L257)
+- [`bracket_integrable`](ZetaExplicit.lean#L281) · [`left_bound`](ZetaExplicit.lean#L286) · [`right_line`](ZetaExplicit.lean#L301) · [`center_re`](ZetaExplicit.lean#L324) · [`signal_eq`](ZetaExplicit.lean#L330) · [`signal_summable`](ZetaExplicit.lean#L336)
+- [`signal_continuous`](ZetaExplicit.lean#L353) · [`rectInt_coords`](ZetaExplicit.lean#L380) · [`explicit_formula`](ZetaExplicit.lean#L395) · [`contourData`](ZetaExplicit.lean#L502) · [`edge_subexp_iff_rh`](ZetaExplicit.lean#L514)
 
 </details>
