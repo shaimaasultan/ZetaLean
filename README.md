@@ -54,6 +54,8 @@ The development uses the product in the Python code directly. It does not establ
 
 [ZetaZeros.lean](ZetaZeros.lean) proves step A2.3. Jensen's formula on the disc of radius 11/4 around 2 + iT, with the two previous bounds, gives **zero_count**: for |T| ≥ 4 the zeros with 0 ≤ Re s ≤ 1 and |Im s − T| ≤ 1 number at most A + B log(1 + |T|), counted with multiplicity. Summing these counts over unit heights proves **mass**, the summability input A2. With A1 and A2 proved, **contour_of_tail** builds `ContourData` for the actual zeros from the contour remainder A3 alone.
 
+[ZetaContour.lean](ZetaContour.lean) proves step A3.1. **tri_laplace** computes the two-sided Laplace transform of the triangular kernel of `primeTerm` as the weight W_h. **tri_inversion** inverts it on every vertical line by Mathlib's Fourier inversion theorem. **prime_line** expands −ζ′/ζ as the von Mangoldt series on Re s = 2 and exchanges it with the integral, so that ∫ (−ζ′/ζ)(s) W_h(s − 1/2) e^(s−1/2)t dξ = primeSum h t for s = 2 + 2πiξ.
+
 [Proof checklist](LEAN_CHECKLIST.md) tracks completed results, conditional theorems, open analytic assumptions and the next contraction estimate. Its declaration index links to the Lean sources.
 
 ## What would prove the Riemann Hypothesis?
@@ -74,14 +76,16 @@ The script uses the workspace toolchain in tmp\leancheck when present. With a fr
     lake exe cache get Mathlib.Analysis.Fourier.AddCircle Mathlib.Analysis.InnerProductSpace.PiL2
     lake exe cache get Mathlib.NumberTheory.LSeries.Nonvanishing Mathlib.Analysis.Analytic.Order Mathlib.Analysis.NormedSpace.Connected Mathlib.NumberTheory.ZetaValues Mathlib.Analysis.Real.Pi.Bounds
     lake exe cache get Mathlib.Analysis.Calculus.MeanValue Mathlib.Analysis.SpecialFunctions.Pow.Deriv Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics Mathlib.Analysis.Complex.RealDeriv Mathlib.Analysis.Complex.Convex Mathlib.Analysis.PSeries Mathlib.Analysis.Complex.JensenFormula
+    lake exe cache get Mathlib.Analysis.Fourier.Inversion Mathlib.Analysis.SpecialFunctions.ImproperIntegrals Mathlib.NumberTheory.LSeries.Dirichlet
     lake build PrimeScale PowerPairs GammaCells
     lake env lean PrimeLoss.lean
     lake env lean GammaMismatch.lean
     lake env lean AnalyticInputs.lean
     lake env lean ZetaGrowth.lean
     lake env lean ZetaZeros.lean
+    lake env lean ZetaContour.lean
 
-Lean and mathlib are pinned to v4.24.0. The twenty-one files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input, 5 growth and 6 zero-count axiom reports. Each should list only propext, Classical.choice and Quot.sound.
+Lean and mathlib are pinned to v4.24.0. The twenty-two files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input, 5 growth, 6 zero-count and 4 contour axiom reports. Each should list only propext, Classical.choice and Quot.sound.
 
 ## Local sources
 
