@@ -46,7 +46,7 @@ These items can proceed independently of P1–P4. See [ArithmeticEnergy.md](Arit
 - [x] **A1. Actual zeros and multiplicities.** [AnalyticInputs.lean](AnalyticInputs.lean) proves `strip : Strip` from the functional equation and Mathlib's nonvanishing on $\Re s\ge1$. It defines `zeroMult` as the actual order of vanishing, proves `zeroMult_pos` and the local factorization `zeroMult_spec`. `contour_of_inputs` builds `ContourData h zeroMult` from A2 and A3 alone. The width is positive by `gamma_width_pos`.
 - [ ] **A2. Summability.** Prove `Mass center zeroMult`, the convergence of $\sum_\rho m_\rho/\max(1,|\rho-1/2|)^2$, from a zero-count estimate.
   Mathlib v4.24 has Jensen's formula (`MeromorphicOn.circleAverage_log_norm`) and Phragmén–Lindelöf, but no growth bound for ζ in the strip and no zero count. Planned steps:
-  - [ ] **A2.1** Lower bound on $\Re s=2$: $|\zeta(s)|\ge 2-\zeta(2)>0$ from the Dirichlet series.
+  - [x] **A2.1** Lower bound on $\Re s\ge2$: $|\zeta(s)|\ge 2-\pi^2/6>0$ from the Dirichlet series. [`zeta_lower_bound`](AnalyticInputs.lean#L139) · [`zeta_lower_pos`](AnalyticInputs.lean#L171)
   - [ ] **A2.2** Polynomial growth: $|\zeta(\sigma+it)|\le C(1+|t|)^{K}$ for $-1\le\sigma\le3$, $|t|\ge1$, from the integral representation for $\Re s>0$ and the functional equation with Stirling bounds for $\Re s\le0$.
   - [ ] **A2.3** Local zero count: Jensen on discs centred at $2+iT$ gives at most $C\log(2+|T|)$ zeros, with multiplicity, in $|\Im s-T|\le1$.
   - [ ] **A2.4** Sum over unit heights: $\sum_\rho m_\rho/|\rho-1/2|^2\le\sum_T C\log(2+T)/(1+T^2)<\infty$, giving `Mass center zeroMult`.
@@ -166,6 +166,7 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 - [x] Prove that every nontrivial zero has $0<\Re s<1$ (`strip`), with no hypotheses.
 - [x] Define the actual multiplicities `zeroMult`, prove they are positive and give the local factorization.
 - [x] Reduce `ContourData h zeroMult` to A2 and A3 (`contour_of_inputs`).
+- [x] **A2.1.** Prove $|\zeta(s)|\ge2-\pi^2/6>0$ for $\Re s\ge2$ (`zeta_lower_bound`), the lower bound Jensen's formula needs at the disc centres.
 
 ### Gamma calibration and joint mismatch
 
@@ -194,9 +195,9 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 
 ## Verification
 
-The source tree contains **19 modules, 940 named theorems and lemmas, and 791 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
+The source tree contains **19 modules, 943 named theorems and lemmas, and 793 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
 
-On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed. AnalyticInputs was compiled the same day and its four axiom reports list only the same three axioms.
+On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed. AnalyticInputs was compiled the same day and its six axiom reports list only the same three axioms.
 
 | Module | Named theorems and lemmas | Source axiom reports |
 |---|---:|---:|
@@ -218,8 +219,8 @@ On 16 December 2026, Lean compiled GammaMismatch against existing compiled depen
 | [FullPowers](FullPowers.lean) | 24 | 24 |
 | [PowerPairs](PowerPairs.lean) | 14 | 14 |
 | [GammaMismatch](GammaMismatch.lean) | 12 | 12 |
-| [AnalyticInputs](AnalyticInputs.lean) | 9 | 4 |
-| **Total** | **940** | **791** |
+| [AnalyticInputs](AnalyticInputs.lean) | 12 | 6 |
+| **Total** | **943** | **793** |
 
 ### Updating this checklist
 
@@ -501,9 +502,9 @@ Expand any module for links to its named theorems and lemmas in source order. Li
 </details>
 
 <details>
-<summary>AnalyticInputs.lean — 9 declarations</summary>
+<summary>AnalyticInputs.lean — 12 declarations</summary>
 
-- [`zero_re_pos`](AnalyticInputs.lean#L21) · [`zero_re_lt_one`](AnalyticInputs.lean#L78) · [`strip`](AnalyticInputs.lean#L84) · [`zeta_analyticOnNhd`](AnalyticInputs.lean#L92) · [`compl_one_preconnected`](AnalyticInputs.lean#L97) · [`zeta_order_ne_top`](AnalyticInputs.lean#L103)
-- [`zeroMult_pos`](AnalyticInputs.lean#L112) · [`zeroMult_spec`](AnalyticInputs.lean#L123) · [`contour_of_inputs`](AnalyticInputs.lean#L133)
+- [`zero_re_pos`](AnalyticInputs.lean#L23) · [`zero_re_lt_one`](AnalyticInputs.lean#L80) · [`strip`](AnalyticInputs.lean#L86) · [`zeta_analyticOnNhd`](AnalyticInputs.lean#L94) · [`compl_one_preconnected`](AnalyticInputs.lean#L99) · [`zeta_order_ne_top`](AnalyticInputs.lean#L105)
+- [`zeroMult_pos`](AnalyticInputs.lean#L114) · [`zeroMult_spec`](AnalyticInputs.lean#L125) · [`zeta_lower_const_pos`](AnalyticInputs.lean#L134) · [`zeta_lower_bound`](AnalyticInputs.lean#L139) · [`zeta_lower_pos`](AnalyticInputs.lean#L171) · [`contour_of_inputs`](AnalyticInputs.lean#L178)
 
 </details>
