@@ -39,7 +39,9 @@ lake env lean -o .lake/build/lib/lean/PowerPairs.olean PowerPairs.lean
 if errorlevel 1 exit /b %ERRORLEVEL%
 lake env lean -o .lake/build/lib/lean/GammaMismatch.olean GammaMismatch.lean
 if errorlevel 1 exit /b %ERRORLEVEL%
-lake env lean AnalyticInputs.lean
+lake env lean -o .lake/build/lib/lean/AnalyticInputs.olean AnalyticInputs.lean
 if errorlevel 1 exit /b %ERRORLEVEL%
-lake env lean ZetaGrowth.lean
+lake env lean -o .lake/build/lib/lean/ZetaGrowth.olean ZetaGrowth.lean
+if errorlevel 1 exit /b %ERRORLEVEL%
+lake env lean ZetaZeros.lean
 exit /b %ERRORLEVEL%

@@ -335,15 +335,15 @@ theorem zeta_eq_zetaTrap {s : ℂ} (hre : -1 < s.re) (him : 1 / 2 < |s.im|) :
 /-! ### A2.2. Polynomial growth -/
 
 /-- **A2.2.** For every `δ > 0` there is `C` with `‖ζ(s)‖ ≤ C (1 + |im s|)^2` whenever
-`-1 + δ ≤ re s ≤ 3` and `|im s| ≥ 1`. -/
+`-1 + δ ≤ re s ≤ 5` and `|im s| ≥ 1`. -/
 theorem zeta_growth {δ : ℝ} (hδ : 0 < δ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ s : ℂ, -1 + δ ≤ s.re → s.re ≤ 3 → 1 ≤ |s.im| →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ s : ℂ, -1 + δ ≤ s.re → s.re ≤ 5 → 1 ≤ |s.im| →
       ‖riemannZeta s‖ ≤ C * (1 + |s.im|) ^ 2 := by
   set S := ∑' n : ℕ, ((n : ℝ) + 1) ^ (-(1 + δ)) with hSdef
   have hS : Summable (fun n : ℕ => ((n : ℝ) + 1) ^ (-(1 + δ))) :=
     summable_shift_rpow (by linarith)
   have hS0 : 0 ≤ S := tsum_nonneg fun n => by positivity
-  refine ⟨3 / 2 + 2 * S, by positivity, fun s hlo hhi him => ?_⟩
+  refine ⟨3 / 2 + 3 * S, by positivity, fun s hlo hhi him => ?_⟩
   have hs1 : s ≠ 1 := by
     rintro rfl
     simp at him
@@ -360,45 +360,45 @@ theorem zeta_growth {δ : ℝ} (hδ : 0 < δ) :
     rw [norm_div, norm_one]
     exact (div_le_one (by linarith)).mpr h
   -- the size of `s` and `s + 1`
-  have hns : ‖s‖ ≤ 4 * T := by
+  have hns : ‖s‖ ≤ 6 * T := by
     have := norm_le_abs_re_add_abs_im s
-    have hre : |s.re| ≤ 3 := abs_le.mpr ⟨by linarith, hhi⟩
+    have hre : |s.re| ≤ 5 := abs_le.mpr ⟨by linarith, hhi⟩
     rw [hT]
     linarith
-  have hns1 : ‖s + 1‖ ≤ 4 * T := by
+  have hns1 : ‖s + 1‖ ≤ 6 * T := by
     have := norm_add_le s 1
     rw [norm_one] at this
     have := norm_le_abs_re_add_abs_im s
-    have hre : |s.re| ≤ 3 := abs_le.mpr ⟨by linarith, hhi⟩
+    have hre : |s.re| ≤ 5 := abs_le.mpr ⟨by linarith, hhi⟩
     rw [hT]
     linarith
   -- the series
-  have hser : ‖∑' n : ℕ, trap s ((n : ℝ) + 1)‖ ≤ 16 * T ^ 2 / 12 * S := by
-    have hsum : HasSum (fun n : ℕ => 16 * T ^ 2 / 12 * ((n : ℝ) + 1) ^ (-(1 + δ)))
-        (16 * T ^ 2 / 12 * S) := hS.hasSum.mul_left _
+  have hser : ‖∑' n : ℕ, trap s ((n : ℝ) + 1)‖ ≤ 36 * T ^ 2 / 12 * S := by
+    have hsum : HasSum (fun n : ℕ => 36 * T ^ 2 / 12 * ((n : ℝ) + 1) ^ (-(1 + δ)))
+        (36 * T ^ 2 / 12 * S) := hS.hasSum.mul_left _
     refine tsum_of_norm_bounded hsum fun n => ?_
     refine (trap_le hs1 (by linarith) n).trans ?_
     have hn1 : (1 : ℝ) ≤ (n : ℝ) + 1 := by linarith [(n.cast_nonneg : (0 : ℝ) ≤ n)]
     have hp : ((n : ℝ) + 1) ^ (-s.re - 2) ≤ ((n : ℝ) + 1) ^ (-(1 + δ)) :=
       Real.rpow_le_rpow_of_exponent_le hn1 (by linarith)
-    have hprod : ‖s‖ * ‖s + 1‖ ≤ 16 * T ^ 2 := by
+    have hprod : ‖s‖ * ‖s + 1‖ ≤ 36 * T ^ 2 := by
       have := mul_le_mul hns hns1 (norm_nonneg _) (by linarith)
       nlinarith
     have hq : 0 ≤ ((n : ℝ) + 1) ^ (-s.re - 2) := by positivity
     calc ‖s‖ * ‖s + 1‖ * ((n : ℝ) + 1) ^ (-s.re - 2) / 12
-        ≤ 16 * T ^ 2 * ((n : ℝ) + 1) ^ (-(1 + δ)) / 12 := by gcongr
-      _ = 16 * T ^ 2 / 12 * ((n : ℝ) + 1) ^ (-(1 + δ)) := by ring
+        ≤ 36 * T ^ 2 * ((n : ℝ) + 1) ^ (-(1 + δ)) / 12 := by gcongr
+      _ = 36 * T ^ 2 / 12 * ((n : ℝ) + 1) ^ (-(1 + δ)) := by ring
   have htri : ‖1 / (s - 1) + 1 / 2 + ∑' n : ℕ, trap s ((n : ℝ) + 1)‖ ≤
       ‖1 / (s - 1)‖ + ‖(1 / 2 : ℂ)‖ + ‖∑' n : ℕ, trap s ((n : ℝ) + 1)‖ :=
     (norm_add_le _ _).trans (by gcongr; exact norm_add_le _ _)
   have hhalf : ‖(1 / 2 : ℂ)‖ = 1 / 2 := by norm_num
   have hT2 : 1 ≤ T ^ 2 := by nlinarith
   calc _ ≤ ‖1 / (s - 1)‖ + ‖(1 / 2 : ℂ)‖ + ‖∑' n : ℕ, trap s ((n : ℝ) + 1)‖ := htri
-    _ ≤ 1 + 1 / 2 + 16 * T ^ 2 / 12 * S := by rw [hhalf]; linarith
-    _ ≤ (3 / 2 + 2 * S) * T ^ 2 := by nlinarith
+    _ ≤ 1 + 1 / 2 + 36 * T ^ 2 / 12 * S := by rw [hhalf]; linarith
+    _ ≤ (3 / 2 + 3 * S) * T ^ 2 := by nlinarith
 
-/-- **A2.2** on the range used for Jensen's formula: `-3/4 ≤ re s ≤ 3`, `|im s| ≥ 1`. -/
-theorem zeta_growth_strip : ∃ C : ℝ, 0 ≤ C ∧ ∀ s : ℂ, -3 / 4 ≤ s.re → s.re ≤ 3 → 1 ≤ |s.im| →
+/-- **A2.2** on the range used for Jensen's formula: `-3/4 ≤ re s ≤ 5`, `|im s| ≥ 1`. -/
+theorem zeta_growth_strip : ∃ C : ℝ, 0 ≤ C ∧ ∀ s : ℂ, -3 / 4 ≤ s.re → s.re ≤ 5 → 1 ≤ |s.im| →
     ‖riemannZeta s‖ ≤ C * (1 + |s.im|) ^ 2 := by
   obtain ⟨C, hC, h⟩ := zeta_growth (δ := 1 / 4) (by norm_num)
   exact ⟨C, hC, fun s h1 h2 h3 => h s (by linarith) h2 h3⟩

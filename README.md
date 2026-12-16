@@ -50,7 +50,9 @@ The development uses the product in the Python code directly. It does not establ
 
 [AnalyticInputs.lean](AnalyticInputs.lean) proves analytic input A1 without hypotheses: every nontrivial zero lies in the open strip 0 < Re s < 1, and the actual order of vanishing of ζ at each zero is a positive integer. **contour_of_inputs** reduces `ContourData` for these multiplicities to the summability A2 and the contour remainder A3. Step A2.1, **zeta_lower_bound**, proves |ζ(s)| ≥ 2 − π²/6 > 0 for Re s ≥ 2.
 
-[ZetaGrowth.lean](ZetaGrowth.lean) proves step A2.2 without hypotheses. A closed-form trapezoid rule for x^(−s) on [n, n+1] continues ζ to Re s > −1, and **zeta_growth** gives |ζ(s)| ≤ C(1+|t|)² for −1 + δ ≤ Re s ≤ 3 and |t| ≥ 1. No integrals or Stirling estimates are used.
+[ZetaGrowth.lean](ZetaGrowth.lean) proves step A2.2 without hypotheses. A closed-form trapezoid rule for x^(−s) on [n, n+1] continues ζ to Re s > −1, and **zeta_growth** gives |ζ(s)| ≤ C(1+|t|)² for −1 + δ ≤ Re s ≤ 5 and |t| ≥ 1. No integrals or Stirling estimates are used.
+
+[ZetaZeros.lean](ZetaZeros.lean) proves step A2.3. Jensen's formula on the disc of radius 11/4 around 2 + iT, with the two previous bounds, gives **zero_count**: for |T| ≥ 4 the zeros with 0 ≤ Re s ≤ 1 and |Im s − T| ≤ 1 number at most A + B log(1 + |T|), counted with multiplicity.
 
 [Proof checklist](LEAN_CHECKLIST.md) tracks completed results, conditional theorems, open analytic assumptions and the next contraction estimate. Its declaration index links to the Lean sources.
 
@@ -71,14 +73,15 @@ The script uses the workspace toolchain in tmp\leancheck when present. With a fr
     lake exe cache get Mathlib.NumberTheory.LSeries.RiemannZeta Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Tactic.FieldSimp Mathlib.Tactic.Linarith Mathlib.Tactic.GCongr Mathlib.Analysis.Calculus.ParametricIntervalIntegral Mathlib.Analysis.Complex.LocallyUniformLimit
     lake exe cache get Mathlib.Analysis.Fourier.AddCircle Mathlib.Analysis.InnerProductSpace.PiL2
     lake exe cache get Mathlib.NumberTheory.LSeries.Nonvanishing Mathlib.Analysis.Analytic.Order Mathlib.Analysis.NormedSpace.Connected Mathlib.NumberTheory.ZetaValues Mathlib.Analysis.Real.Pi.Bounds
-    lake exe cache get Mathlib.Analysis.Calculus.MeanValue Mathlib.Analysis.SpecialFunctions.Pow.Deriv Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics Mathlib.Analysis.Complex.RealDeriv Mathlib.Analysis.Complex.Convex Mathlib.Analysis.PSeries
+    lake exe cache get Mathlib.Analysis.Calculus.MeanValue Mathlib.Analysis.SpecialFunctions.Pow.Deriv Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics Mathlib.Analysis.Complex.RealDeriv Mathlib.Analysis.Complex.Convex Mathlib.Analysis.PSeries Mathlib.Analysis.Complex.JensenFormula
     lake build PrimeScale PowerPairs GammaCells
     lake env lean PrimeLoss.lean
     lake env lean GammaMismatch.lean
     lake env lean AnalyticInputs.lean
     lake env lean ZetaGrowth.lean
+    lake env lean ZetaZeros.lean
 
-Lean and mathlib are pinned to v4.24.0. The twenty files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input and 5 growth axiom reports. Each should list only propext, Classical.choice and Quot.sound.
+Lean and mathlib are pinned to v4.24.0. The twenty-one files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input, 5 growth and 2 zero-count axiom reports. Each should list only propext, Classical.choice and Quot.sound.
 
 ## Local sources
 
