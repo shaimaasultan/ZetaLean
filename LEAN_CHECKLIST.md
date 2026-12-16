@@ -56,7 +56,7 @@ These items can proceed independently of P1–P4. See [ArithmeticEnergy.md](Arit
   - [x] **A3.2** Bounds for $\zeta'/\zeta$, by a Landau lemma built from Mathlib's Schwarz lemma (Borel–Carathéodory), primitives on discs and the maximum modulus principle, applied on discs of radius $11/4$ around $2+iT$ with A2.1–A2.3. The left line is $\Re s=-1/2$, inside the A2.2 region and still left of every nontrivial zero: $\|\zeta'/\zeta(-1/2+iv)\|\le C\log(2+|v|)$. Near every height $|T_0|\ge5$ there is a height $T$ with no zeros on $-1/2\le\Re s\le2$ and $\|\zeta'/\zeta\|\le C\log^2(1+|T_0|)$ there. [`borel_caratheodory`](ZetaLogDeriv.lean#L22) · [`factor_zeros`](ZetaLogDeriv.lean#L113) · [`landau`](ZetaLogDeriv.lean#L199) · [`zeta_local`](ZetaLogDeriv.lean#L433) · [`zeta_logDeriv_left`](ZetaLogDeriv.lean#L575) · [`zeta_logDeriv_heights`](ZetaLogDeriv.lean#L683)
   - [x] **A3.3** Residue theorem on the rectangle $-1/2\le\Re s\le2$, $-T_1\le\Im s\le T_2$ between zero-free heights: $\oint -\frac{\zeta'}{\zeta}(s)W_h(s-\tfrac12)e^{(s-1/2)t}ds=2\pi i\big(W_h(\tfrac12)e^{t/2}-\sum_\rho m_\rho W_h(\rho-\tfrac12)e^{(\rho-1/2)t}\big)$. Mathlib has Cauchy's theorem for rectangles; $\oint dz/(z-a)=2\pi i$ is computed from branches of $\log$, and the principal parts are subtracted using the factorization of $(s-1)\zeta(s)$. [`rectInt_inv`](ZetaResidue.lean#L60) · [`rect_residue`](ZetaResidue.lean#L214) · [`zetaE_analyticAt`](ZetaResidue.lean#L267) · [`weight_differentiable`](ZetaResidue.lean#L309) · [`zeta_rect`](ZetaResidue.lean#L380)
   - [x] **A3.4** Let $T\to\pm\infty$ along the zero-free heights of A3.2. The horizontal sides vanish, the line $\Re s=2$ gives $2\pi$ `primeSum h t` by A3.1, and the zero sums converge to `signal h zeroMult` (its coefficients are absolutely summable by A2.4). This gives the explicit formula `discrepancy h t - signal h zeroMult t` $=-\frac1{2\pi}\int(-\zeta'/\zeta)(s)W_h(s-\tfrac12)e^{(s-1/2)t}dy$ on $s=-\tfrac12+iy$. That integral is $O(e^{-t})$, and `control_left` with exponent $1$ gives the tail. [`horiz_tendsto`](ZetaExplicit.lean#L192) · [`right_line`](ZetaExplicit.lean#L301) · [`left_bound`](ZetaExplicit.lean#L286) · [`signal_continuous`](ZetaExplicit.lean#L353) · [`explicit_formula`](ZetaExplicit.lean#L395) · [`contourData`](ZetaExplicit.lean#L502) · [`edge_subexp_iff_rh`](ZetaExplicit.lean#L514)
-- [ ] **A4. Higher prime powers.** Formalize the written prime-power estimate as `Controlled d (higherPowers d)`. This separate input is needed for the prime-only route. FullPowers.edge_subexp_iff bypasses it.
+- [x] **A4. Higher prime powers.** [ZetaHigher.lean](ZetaHigher.lean) proves `Controlled h (higherPowers h)` for every $h>0$ from Chebyshev's bound $\theta(n)\le n\log4$ (Mathlib's `primorial_le_4_pow`), as written in ArithmeticEnergy.md, Section 4. With A3, `primeOnly_iff_rh` states `Subexp h (primeOnly h) ↔ RiemannHypothesis` with no other hypothesis. [`theta_le`](ZetaHigher.lean#L21) · [`higher_sum_le`](ZetaHigher.lean#L61) · [`higher_bound`](ZetaHigher.lean#L197) · [`higher_controlled`](ZetaHigher.lean#L274) · [`primeOnly_iff_rh`](ZetaHigher.lean#L280)
 - [ ] **A5. Assemble the final theorem.** Apply one proved implication using verified inputs and an unconditional arithmetic bound. Check the final theorem has type `RiemannHypothesis` with no remaining premises. Audit its axioms and run the full check script.
 
 **Dependency check.** The forward direction from `GammaDrift` to RH needs A1–A4, positive height and the drift bound. The extra diagonal growth assumptions in `gamma_drift_iff_rh` and `v_test_iff_rh` are for the converse. Proving every converse is optional.
@@ -174,6 +174,7 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 - [x] **A3.2.** [ZetaLogDeriv.lean](ZetaLogDeriv.lean): prove Landau's lemma for the logarithmic derivative (`landau`) and the two ζ′/ζ bounds the contour shift needs (`zeta_logDeriv_left`, `zeta_logDeriv_heights`).
 - [x] **A3.3.** [ZetaResidue.lean](ZetaResidue.lean): prove the residue theorem for $-\zeta'/\zeta\cdot W_h\cdot e^{zt}$ on rectangles between zero-free heights (`zeta_rect`).
 - [x] **A3.4.** [ZetaExplicit.lean](ZetaExplicit.lean): take the rectangle to the limit and prove the explicit formula (`explicit_formula`). **A3 is complete**: `contourData` proves `ContourData h zeroMult` unconditionally, and `edge_subexp_iff_rh` reduces RH to the edge estimate alone.
+- [x] **A4.** [ZetaHigher.lean](ZetaHigher.lean): bound the higher prime powers uniformly (`higher_controlled`) and state the prime-only criterion with no other hypothesis (`primeOnly_iff_rh`).
 
 ### Gamma calibration and joint mismatch
 
@@ -202,9 +203,9 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 
 ## Verification
 
-The source tree contains **25 modules, 1050 named theorems and lemmas, and 831 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
+The source tree contains **26 modules, 1062 named theorems and lemmas, and 837 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
 
-On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed. AnalyticInputs, ZetaGrowth, ZetaZeros, ZetaContour, ZetaLogDeriv, ZetaResidue and ZetaExplicit were compiled the same day and their forty-four axiom reports list only the same three axioms.
+On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed. AnalyticInputs, ZetaGrowth, ZetaZeros, ZetaContour, ZetaLogDeriv, ZetaResidue, ZetaExplicit and ZetaHigher were compiled the same day and their fifty axiom reports list only the same three axioms. The same day the full check.cmd ran to completion through ZetaExplicit, and all 831 axiom reports it printed list only propext, Classical.choice and Quot.sound.
 
 | Module | Named theorems and lemmas | Source axiom reports |
 |---|---:|---:|
@@ -233,7 +234,8 @@ On 16 December 2026, Lean compiled GammaMismatch against existing compiled depen
 | [ZetaLogDeriv](ZetaLogDeriv.lean) | 14 | 8 |
 | [ZetaResidue](ZetaResidue.lean) | 31 | 6 |
 | [ZetaExplicit](ZetaExplicit.lean) | 23 | 9 |
-| **Total** | **1050** | **831** |
+| [ZetaHigher](ZetaHigher.lean) | 12 | 6 |
+| **Total** | **1062** | **837** |
 
 ### Updating this checklist
 
@@ -576,5 +578,13 @@ Expand any module for links to its named theorems and lemmas in source order. Li
 - [`log_div_bound`](ZetaExplicit.lean#L81) · [`left_integrable`](ZetaExplicit.lean#L111) · [`weight_strip_bound`](ZetaExplicit.lean#L144) · [`log_sq_le`](ZetaExplicit.lean#L179) · [`horiz_tendsto`](ZetaExplicit.lean#L192) · [`left_pointwise`](ZetaExplicit.lean#L257)
 - [`bracket_integrable`](ZetaExplicit.lean#L281) · [`left_bound`](ZetaExplicit.lean#L286) · [`right_line`](ZetaExplicit.lean#L301) · [`center_re`](ZetaExplicit.lean#L324) · [`signal_eq`](ZetaExplicit.lean#L330) · [`signal_summable`](ZetaExplicit.lean#L336)
 - [`signal_continuous`](ZetaExplicit.lean#L353) · [`rectInt_coords`](ZetaExplicit.lean#L380) · [`explicit_formula`](ZetaExplicit.lean#L395) · [`contourData`](ZetaExplicit.lean#L502) · [`edge_subexp_iff_rh`](ZetaExplicit.lean#L514)
+
+</details>
+
+<details>
+<summary>ZetaHigher.lean — 12 declarations</summary>
+
+- [`theta_le`](ZetaHigher.lean#L21) · [`theta_le_real`](ZetaHigher.lean#L33) · [`exp_ge_two`](ZetaHigher.lean#L44) · [`log_eq`](ZetaHigher.lean#L55) · [`higher_sum_le`](ZetaHigher.lean#L61) · [`primeTerm_nonneg`](ZetaHigher.lean#L141)
+- [`term_le`](ZetaHigher.lean#L151) · [`mul_exp_neg_le`](ZetaHigher.lean#L190) · [`higher_bound`](ZetaHigher.lean#L197) · [`higher_continuous`](ZetaHigher.lean#L250) · [`higher_controlled`](ZetaHigher.lean#L274) · [`primeOnly_iff_rh`](ZetaHigher.lean#L280)
 
 </details>

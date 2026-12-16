@@ -62,6 +62,8 @@ The development uses the product in the Python code directly. It does not establ
 
 [ZetaExplicit.lean](ZetaExplicit.lean) proves step A3.4 and completes A3. Along zero-free heights T → ±∞ the horizontal sides vanish (**horiz_tendsto**), the line Re s = 2 gives 2π·primeSum by A3.1 (**right_line**), and the zero sums converge to `signal h zeroMult` because the zero coefficients are absolutely summable. **explicit_formula** gives, for every t, discrepancy − signal = −(2π)⁻¹ ∫ (−ζ′/ζ)(s) W_h(s − 1/2) e^((s−1/2)t) dy on s = −1/2 + iy, and **left_bound** makes that integral O(e^(−t)). So **contourData** proves `ContourData h zeroMult` for every h > 0 with no hypotheses, and **edge_subexp_iff_rh** states `Subexp h (edge h) ↔ RiemannHypothesis` outright. That equivalence does not prove RH: the edge estimate is still open, and it is equivalent to RH.
 
+[ZetaHigher.lean](ZetaHigher.lean) proves step A4, the bound of ArithmeticEnergy.md, Section 4. Chebyshev's bound θ(n) ≤ n log 4 comes from Mathlib's `primorial_le_4_pow` (**theta_le**). Grouping the prime powers p^k with k ≥ 2 by exponent (**higher_sum_le**) and using u e^(−u/6) ≤ 6 gives ‖higherPowers h t‖ ≤ (log 4/h) e^h (1 + 6/log 2) for t ≥ 0 (**higher_bound**), so **higher_controlled** proves `Controlled h (higherPowers h)`. With A3, **primeOnly_iff_rh** states `Subexp h (primeOnly h) ↔ RiemannHypothesis` with no other hypothesis. Again this is an equivalence: the estimate for the sum over primes is open.
+
 [Proof checklist](LEAN_CHECKLIST.md) tracks completed results, conditional theorems, open analytic assumptions and the next contraction estimate. Its declaration index links to the Lean sources.
 
 ## What would prove the Riemann Hypothesis?
@@ -86,6 +88,7 @@ The script uses the workspace toolchain in tmp\leancheck when present. With a fr
     lake exe cache get Mathlib.Analysis.Complex.Schwarz Mathlib.Analysis.Complex.HasPrimitives Mathlib.Analysis.Calculus.LogDeriv
     lake exe cache get Mathlib.Analysis.Complex.CauchyIntegral Mathlib.Analysis.Complex.RemovableSingularity
     lake exe cache get Mathlib.Analysis.SpecialFunctions.JapaneseBracket Mathlib.MeasureTheory.Integral.IntegralEqImproper
+    lake exe cache get Mathlib.NumberTheory.Primorial Mathlib.Data.Nat.Factorization.PrimePow
     lake build PrimeScale PowerPairs GammaCells
     lake env lean PrimeLoss.lean
     lake env lean GammaMismatch.lean
@@ -95,9 +98,10 @@ The script uses the workspace toolchain in tmp\leancheck when present. With a fr
     lake env lean -o .lake/build/lib/lean/ZetaContour.olean ZetaContour.lean
     lake env lean -o .lake/build/lib/lean/ZetaLogDeriv.olean ZetaLogDeriv.lean
     lake env lean -o .lake/build/lib/lean/ZetaResidue.olean ZetaResidue.lean
-    lake env lean ZetaExplicit.lean
+    lake env lean -o .lake/build/lib/lean/ZetaExplicit.olean ZetaExplicit.lean
+    lake env lean ZetaHigher.lean
 
-Lean and mathlib are pinned to v4.24.0. The twenty-five files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input, 5 growth, 6 zero-count, 4 contour, 8 log-derivative, 6 residue and 9 explicit-formula axiom reports. Each should list only propext, Classical.choice and Quot.sound.
+Lean and mathlib are pinned to v4.24.0. The twenty-six files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input, 5 growth, 6 zero-count, 4 contour, 8 log-derivative, 6 residue, 9 explicit-formula and 6 higher-power axiom reports. Each should list only propext, Classical.choice and Quot.sound.
 
 ## Local sources
 

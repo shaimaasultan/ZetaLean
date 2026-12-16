@@ -122,4 +122,4 @@ Since $u e^{-u/6}\le6/e$ for $u\ge0$, this gives a uniform pointwise bound for f
 
 **What remains.** Define $P_h(t)=\sum_p(\log p)/\sqrt p\,K_h(t-\log p)$. The discrepancy $M_h-P_h$ equals $F_h+H_h$. Adding or subtracting a uniformly bounded function preserves subexponential cell energy by $|u+v|^2\le2|u|^2+2|v|^2$. Thus only the estimate for the sum over primes remains. An upper bound on the size of $P_h$ alone does not estimate its difference from $M_h$ to the required accuracy.
 
-Lean verifies **primeOnly_finite** and the reduction **primeOnly_subexp_iff_rh** given controlled higher powers and the contour inputs. The elementary uniform bound just proved is on paper.
+Lean verifies **primeOnly_finite** and the reduction **primeOnly_subexp_iff_rh**. [ZetaHigher.lean](ZetaHigher.lean) proves the uniform bound above (**higher_bound**, **higher_controlled**), and with the contour inputs of [ZetaExplicit.lean](ZetaExplicit.lean) **primeOnly_iff_rh** states the equivalence with no other hypothesis.
