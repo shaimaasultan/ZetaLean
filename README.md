@@ -64,6 +64,8 @@ The development uses the product in the Python code directly. It does not establ
 
 [ZetaHigher.lean](ZetaHigher.lean) proves step A4, the bound of ArithmeticEnergy.md, Section 4. Chebyshev's bound θ(n) ≤ n log 4 comes from Mathlib's `primorial_le_4_pow` (**theta_le**). Grouping the prime powers p^k with k ≥ 2 by exponent (**higher_sum_le**) and using u e^(−u/6) ≤ 6 gives ‖higherPowers h t‖ ≤ (log 4/h) e^h (1 + 6/log 2) for t ≥ 0 (**higher_bound**), so **higher_controlled** proves `Controlled h (higherPowers h)`. With A3, **primeOnly_iff_rh** states `Subexp h (primeOnly h) ↔ RiemannHypothesis` with no other hypothesis. Again this is an equivalence: the estimate for the sum over primes is open.
 
+[ZetaFinal.lean](ZetaFinal.lean) is the A5 assembly. **rh_of_edge** and **rh_of_primeOnly** derive `RiemannHypothesis` from one subexponential estimate at one positive width, with no other hypothesis. **edge_exists_iff_rh** and **primeOnly_exists_iff_rh** show that each premise is itself equivalent to RH. **RH is not proved here**: supplying either premise unconditionally is the open problem.
+
 [Proof checklist](LEAN_CHECKLIST.md) tracks completed results, conditional theorems, open analytic assumptions and the next contraction estimate. Its declaration index links to the Lean sources.
 
 ## What would prove the Riemann Hypothesis?
@@ -99,9 +101,10 @@ The script uses the workspace toolchain in tmp\leancheck when present. With a fr
     lake env lean -o .lake/build/lib/lean/ZetaLogDeriv.olean ZetaLogDeriv.lean
     lake env lean -o .lake/build/lib/lean/ZetaResidue.olean ZetaResidue.lean
     lake env lean -o .lake/build/lib/lean/ZetaExplicit.olean ZetaExplicit.lean
-    lake env lean ZetaHigher.lean
+    lake env lean -o .lake/build/lib/lean/ZetaHigher.olean ZetaHigher.lean
+    lake env lean ZetaFinal.lean
 
-Lean and mathlib are pinned to v4.24.0. The twenty-six files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input, 5 growth, 6 zero-count, 4 contour, 8 log-derivative, 6 residue, 9 explicit-formula and 6 higher-power axiom reports. Each should list only propext, Classical.choice and Quot.sound.
+Lean and mathlib are pinned to v4.24.0. The twenty-seven files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input, 5 growth, 6 zero-count, 4 contour, 8 log-derivative, 6 residue, 9 explicit-formula, 6 higher-power and 4 final axiom reports. Each should list only propext, Classical.choice and Quot.sound.
 
 ## Local sources
 
