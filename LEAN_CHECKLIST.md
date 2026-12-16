@@ -44,12 +44,12 @@ $$
 These items can proceed independently of P1–P4. See [ArithmeticEnergy.md](ArithmeticEnergy.md) and the structure `ContourData` in [ArithmeticGrowth.lean](ArithmeticGrowth.lean).
 
 - [x] **A1. Actual zeros and multiplicities.** [AnalyticInputs.lean](AnalyticInputs.lean) proves `strip : Strip` from the functional equation and Mathlib's nonvanishing on $\Re s\ge1$. It defines `zeroMult` as the actual order of vanishing, proves `zeroMult_pos` and the local factorization `zeroMult_spec`. `contour_of_inputs` builds `ContourData h zeroMult` from A2 and A3 alone. The width is positive by `gamma_width_pos`.
-- [ ] **A2. Summability.** Prove `Mass center zeroMult`, the convergence of $\sum_\rho m_\rho/\max(1,|\rho-1/2|)^2$, from a zero-count estimate.
+- [x] **A2. Summability.** Prove `Mass center zeroMult`, the convergence of $\sum_\rho m_\rho/\max(1,|\rho-1/2|)^2$, from a zero-count estimate.
   Mathlib v4.24 has Jensen's formula (`MeromorphicOn.circleAverage_log_norm`) and Phragmén–Lindelöf, but no growth bound for ζ in the strip and no zero count. Planned steps:
   - [x] **A2.1** Lower bound on $\Re s\ge2$: $|\zeta(s)|\ge 2-\pi^2/6>0$ from the Dirichlet series. [`zeta_lower_bound`](AnalyticInputs.lean#L139) · [`zeta_lower_pos`](AnalyticInputs.lean#L171)
   - [x] **A2.2** Polynomial growth: $|\zeta(\sigma+it)|\le C_\delta(1+|t|)^2$ for $-1+\delta\le\sigma\le5$, $|t|\ge1$. [ZetaGrowth.lean](ZetaGrowth.lean) sums closed-form trapezoid errors for $x^{-s}$, continues ζ to $\Re s>-1$ off the real axis by the identity theorem and avoids Stirling. [`zeta_growth`](ZetaGrowth.lean#L339) · [`zeta_growth_strip`](ZetaGrowth.lean#L401) ($\sigma\ge-3/4$). The line $\Re s=-1$ is not reached, so A3.2 should use a line $\Re s=-1+\delta$ or one more Euler–Maclaurin term.
   - [x] **A2.3** Local zero count: Jensen on the disc of radius $11/4$ centred at $2+iT$ gives at most $A+B\log(1+|T|)$ zeros, with multiplicity, in $0\le\Re s\le1$, $|\Im s-T|\le1$ for $|T|\ge4$. [`jensen_count`](ZetaZeros.lean#L33) · [`zero_count`](ZetaZeros.lean#L115)
-  - [ ] **A2.4** Sum over unit heights: $\sum_\rho m_\rho/|\rho-1/2|^2\le\sum_T C\log(2+T)/(1+T^2)<\infty$, giving `Mass center zeroMult`.
+  - [x] **A2.4** Sum over unit heights: zeros with $|\Im\rho|<4$ have bounded total multiplicity because the divisor of ζ has finite support on a compact set that avoids a disc around the pole, and each band $k\le|\Im\rho|<k+1$, $k\ge4$, contributes at most $2(A+B\log(k+2))/k^2$. [`low_zeros_bound`](ZetaZeros.lean#L218) · [`band_bound`](ZetaZeros.lean#L266) · [`mass`](ZetaZeros.lean#L311) · [`contour_of_tail`](ZetaZeros.lean#L407)
 - [ ] **A3. Contour remainder.** Formalize the transform, contour shift, residues and uniform tail estimate. Supply the hypotheses of `contour_of_left` or prove `Controlled d (discrepancy d - signal d m)` directly.
   Planned steps, reusing A2.2 and A2.3:
   - [ ] **A3.1** Identify the kernel transform of $-\zeta'/\zeta$ on $\Re s=2$ with the prime-power sum, starting from Mathlib's `LSeries_vonMangoldt_eq_deriv_riemannZeta_div`.
@@ -169,6 +169,7 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 - [x] **A2.1.** Prove $|\zeta(s)|\ge2-\pi^2/6>0$ for $\Re s\ge2$ (`zeta_lower_bound`), the lower bound Jensen's formula needs at the disc centres.
 - [x] **A2.2.** [ZetaGrowth.lean](ZetaGrowth.lean): bound the trapezoid error $|T_n(s)|\le|s(s+1)|n^{-\sigma-2}/12$ (`trap_bound`), prove $\zeta(s)=1/(s-1)+1/2+\sum_n T_n(s)$ for $\Re s>1$ (`zeta_trap`), extend it to $\Re s>-1$, $|\Im s|>1/2$ (`zeta_eq_zetaTrap`) and derive $|\zeta(s)|\le C_\delta(1+|t|)^2$ (`zeta_growth`).
 - [x] **A2.3.** [ZetaZeros.lean](ZetaZeros.lean): turn Jensen's formula into a weighted zero count for any analytic function (`jensen_count`) and apply it to ζ around $2+iT$ (`zero_count`).
+- [x] **A2.4.** Prove `mass : Mass center zeroMult`. **A2 is complete**: `contour_of_tail` builds `ContourData h zeroMult` from the A3 tail estimate alone.
 
 ### Gamma calibration and joint mismatch
 
@@ -197,9 +198,9 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 
 ## Verification
 
-The source tree contains **21 modules, 961 named theorems and lemmas, and 800 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
+The source tree contains **21 modules, 966 named theorems and lemmas, and 804 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
 
-On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed. AnalyticInputs, ZetaGrowth and ZetaZeros were compiled the same day and their thirteen axiom reports list only the same three axioms.
+On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed. AnalyticInputs, ZetaGrowth and ZetaZeros were compiled the same day and their seventeen axiom reports list only the same three axioms.
 
 | Module | Named theorems and lemmas | Source axiom reports |
 |---|---:|---:|
@@ -223,8 +224,8 @@ On 16 December 2026, Lean compiled GammaMismatch against existing compiled depen
 | [GammaMismatch](GammaMismatch.lean) | 12 | 12 |
 | [AnalyticInputs](AnalyticInputs.lean) | 12 | 6 |
 | [ZetaGrowth](ZetaGrowth.lean) | 14 | 5 |
-| [ZetaZeros](ZetaZeros.lean) | 4 | 2 |
-| **Total** | **961** | **800** |
+| [ZetaZeros](ZetaZeros.lean) | 9 | 6 |
+| **Total** | **966** | **804** |
 
 ### Updating this checklist
 
@@ -523,8 +524,9 @@ Expand any module for links to its named theorems and lemmas in source order. Li
 </details>
 
 <details>
-<summary>ZetaZeros.lean — 4 declarations</summary>
+<summary>ZetaZeros.lean — 9 declarations</summary>
 
-- [`re_im_close`](ZetaZeros.lean#L20) · [`ne_one_of_close`](ZetaZeros.lean#L24) · [`jensen_count`](ZetaZeros.lean#L33) · [`zero_count`](ZetaZeros.lean#L115)
+- [`re_im_close`](ZetaZeros.lean#L20) · [`ne_one_of_close`](ZetaZeros.lean#L24) · [`jensen_count`](ZetaZeros.lean#L33) · [`zero_count`](ZetaZeros.lean#L115) · [`divisor_eq_order`](ZetaZeros.lean#L208) · [`low_zeros_bound`](ZetaZeros.lean#L218)
+- [`band_bound`](ZetaZeros.lean#L266) · [`mass`](ZetaZeros.lean#L311) · [`contour_of_tail`](ZetaZeros.lean#L407)
 
 </details>

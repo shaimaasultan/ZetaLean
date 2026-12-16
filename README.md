@@ -52,7 +52,7 @@ The development uses the product in the Python code directly. It does not establ
 
 [ZetaGrowth.lean](ZetaGrowth.lean) proves step A2.2 without hypotheses. A closed-form trapezoid rule for x^(−s) on [n, n+1] continues ζ to Re s > −1, and **zeta_growth** gives |ζ(s)| ≤ C(1+|t|)² for −1 + δ ≤ Re s ≤ 5 and |t| ≥ 1. No integrals or Stirling estimates are used.
 
-[ZetaZeros.lean](ZetaZeros.lean) proves step A2.3. Jensen's formula on the disc of radius 11/4 around 2 + iT, with the two previous bounds, gives **zero_count**: for |T| ≥ 4 the zeros with 0 ≤ Re s ≤ 1 and |Im s − T| ≤ 1 number at most A + B log(1 + |T|), counted with multiplicity.
+[ZetaZeros.lean](ZetaZeros.lean) proves step A2.3. Jensen's formula on the disc of radius 11/4 around 2 + iT, with the two previous bounds, gives **zero_count**: for |T| ≥ 4 the zeros with 0 ≤ Re s ≤ 1 and |Im s − T| ≤ 1 number at most A + B log(1 + |T|), counted with multiplicity. Summing these counts over unit heights proves **mass**, the summability input A2. With A1 and A2 proved, **contour_of_tail** builds `ContourData` for the actual zeros from the contour remainder A3 alone.
 
 [Proof checklist](LEAN_CHECKLIST.md) tracks completed results, conditional theorems, open analytic assumptions and the next contraction estimate. Its declaration index links to the Lean sources.
 
@@ -81,7 +81,7 @@ The script uses the workspace toolchain in tmp\leancheck when present. With a fr
     lake env lean ZetaGrowth.lean
     lake env lean ZetaZeros.lean
 
-Lean and mathlib are pinned to v4.24.0. The twenty-one files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input, 5 growth and 2 zero-count axiom reports. Each should list only propext, Classical.choice and Quot.sound.
+Lean and mathlib are pinned to v4.24.0. The twenty-one files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input, 5 growth and 6 zero-count axiom reports. Each should list only propext, Classical.choice and Quot.sound.
 
 ## Local sources
 
