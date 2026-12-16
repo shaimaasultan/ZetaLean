@@ -1,0 +1,15 @@
+Copyright (c) 2026 Shaimaa Said Soltan
+
+The contents of this repository (Lean sources, mathematical exposition, Python
+checks and data files) are licensed under the Creative Commons Attribution 4.0
+International License, as they were in the repository this project was split
+from: https://github.com/shaimaasultan/Unfolding-and-torus-geometry
+You must provide appropriate credit, link the license, and indicate changes.
+License notice and canonical legal terms: LICENSES/CC-BY-4.0.txt.
+
+CITATION
+See CITATION.cff for the author's requested research citation.
+
+THIRD-PARTY MATERIAL
+Lean, mathlib and other dependencies are not relicensed by this repository.
+Mathematical facts and ideas are not made exclusive by these copyright licenses.

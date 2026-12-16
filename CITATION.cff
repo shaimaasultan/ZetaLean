@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this work when using its research, constructions, or results. See LICENSE for attribution requirements."
+type: software
+title: "ZetaLean: Lean 4 formalization of Theorem 11 and critical-line zeta zeros"
+authors:
+  - family-names: "Soltan"
+    given-names: "Shaimaa Said"
+repository-code: "https://github.com/shaimaasultan/ZetaLean"
+url: "https://github.com/shaimaasultan/ZetaLean"
+date-released: "2026-12-16"
+license: CC-BY-4.0
+abstract: "Lean 4 and mathlib formalization, written analyses and Python checks accompanying Unfolding and torus geometry: a lattice criterion for zeta zeros on the critical line and the prime-cell energy estimates around it."

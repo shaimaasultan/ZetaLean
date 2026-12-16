@@ -1,5 +1,7 @@
 # Theorem 11 and critical-line zeta zeros
 
+This repository was split from [Unfolding and torus geometry](https://github.com/shaimaasultan/Unfolding-and-torus-geometry) (folder `unfolding/ZetaLean`), with its history.
+
 This Lean 4 project follows Shaimaa Said Soltan’s *Unfolding and torus geometry*, pages 21–26, and the companion Python program. The original development is in [ZetaLean.lean](ZetaLean.lean) under namespace Theorem11.
 
 [NormalizedEnergy.lean](NormalizedEnergy.lean) proves the translated-cell energy criterion under explicit strip and summability hypotheses. The [complete remainder analysis](NormalizedEnergy.md) describes the unresolved arithmetic bound and finite checks.
@@ -218,10 +220,10 @@ Those observations explain why the remaining implication requires an independent
 
 ### Updated files
 
-- [Lean proof with Section 17 extension](C:/unfolding/ZetaLean/ZetaLean.lean)
-- [Updated mathematical explanation](C:/unfolding/ZetaLean/README.md)
-- [Complete Lean project ZIP](C:/unfolding/ZetaLean-source.zip)
-- [Your original PDF](C:/unfolding/output/pdf/Unfolding_and_Torus_Geometry.pdf)
+- [Lean proof with Section 17 extension](ZetaLean.lean)
+- [Updated mathematical explanation](README.md)
+- [Complete Lean project ZIP](https://github.com/shaimaasultan/Unfolding-and-torus-geometry/blob/main/unfolding/ZetaLean-source.zip)
+- [Original PDF](https://github.com/shaimaasultan/Unfolding-and-torus-geometry/blob/main/unfolding/pdf/Unfolding_and_Torus_Geometry.pdf)
 
 All four principal Lean theorem checks passed without `sorry` placeholders.
 
