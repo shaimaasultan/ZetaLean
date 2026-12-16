@@ -43,9 +43,19 @@ $$
 
 These items can proceed independently of P1–P4. See [ArithmeticEnergy.md](ArithmeticEnergy.md) and the structure `ContourData` in [ArithmeticGrowth.lean](ArithmeticGrowth.lean).
 
-- [ ] **A1. Actual zeros and multiplicities.** Instantiate `ZeroPoint` with its actual multiplicity function $m$, prove positivity, and supply `Strip` for the nontrivial zeros. The width is already positive by `gamma_width_pos`.
-- [ ] **A2. Summability.** Prove `Mass center m`, the convergence of $\sum_\rho m_\rho/\max(1,|\rho-1/2|)^2$, from a zero-count estimate.
+- [x] **A1. Actual zeros and multiplicities.** [AnalyticInputs.lean](AnalyticInputs.lean) proves `strip : Strip` from the functional equation and Mathlib's nonvanishing on $\Re s\ge1$. It defines `zeroMult` as the actual order of vanishing, proves `zeroMult_pos` and the local factorization `zeroMult_spec`. `contour_of_inputs` builds `ContourData h zeroMult` from A2 and A3 alone. The width is positive by `gamma_width_pos`.
+- [ ] **A2. Summability.** Prove `Mass center zeroMult`, the convergence of $\sum_\rho m_\rho/\max(1,|\rho-1/2|)^2$, from a zero-count estimate.
+  Mathlib v4.24 has Jensen's formula (`MeromorphicOn.circleAverage_log_norm`) and Phragmén–Lindelöf, but no growth bound for ζ in the strip and no zero count. Planned steps:
+  - [ ] **A2.1** Lower bound on $\Re s=2$: $|\zeta(s)|\ge 2-\zeta(2)>0$ from the Dirichlet series.
+  - [ ] **A2.2** Polynomial growth: $|\zeta(\sigma+it)|\le C(1+|t|)^{K}$ for $-1\le\sigma\le3$, $|t|\ge1$, from the integral representation for $\Re s>0$ and the functional equation with Stirling bounds for $\Re s\le0$.
+  - [ ] **A2.3** Local zero count: Jensen on discs centred at $2+iT$ gives at most $C\log(2+|T|)$ zeros, with multiplicity, in $|\Im s-T|\le1$.
+  - [ ] **A2.4** Sum over unit heights: $\sum_\rho m_\rho/|\rho-1/2|^2\le\sum_T C\log(2+T)/(1+T^2)<\infty$, giving `Mass center zeroMult`.
 - [ ] **A3. Contour remainder.** Formalize the transform, contour shift, residues and uniform tail estimate. Supply the hypotheses of `contour_of_left` or prove `Controlled d (discrepancy d - signal d m)` directly.
+  Planned steps, reusing A2.2 and A2.3:
+  - [ ] **A3.1** Identify the kernel transform of $-\zeta'/\zeta$ on $\Re s=2$ with the prime-power sum, starting from Mathlib's `LSeries_vonMangoldt_eq_deriv_riemannZeta_div`.
+  - [ ] **A3.2** Bounds for $\zeta'/\zeta$: $O(\log(2+|t|))$ on $\Re s=-1$, and $O(\log^2T)$ on $-1\le\Re s\le2$ along heights $T$ that stay away from zeros (from A2.3 and the partial-fraction formula).
+  - [ ] **A3.3** Rectangle contour shift from $\Re s=2$ to $\Re s=-1$ with residues at the pole and at each zero (Cauchy's theorem for rectangles is in Mathlib; the residue bookkeeping is not).
+  - [ ] **A3.4** Continuity of `signal h zeroMult`, the decomposition and the $e^{-3t/2}$ tail bound, then apply `contour_of_left`.
 - [ ] **A4. Higher prime powers.** Formalize the written prime-power estimate as `Controlled d (higherPowers d)`. This separate input is needed for the prime-only route. FullPowers.edge_subexp_iff bypasses it.
 - [ ] **A5. Assemble the final theorem.** Apply one proved implication using verified inputs and an unconditional arithmetic bound. Check the final theorem has type `RiemannHypothesis` with no remaining premises. Audit its axioms and run the full check script.
 
@@ -149,6 +159,14 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 - [x] Split the exact signed margin into the diagonal $D_n$, different powers of one prime $S_n$ and different bases $C_n$. Prove `base_test` and `eventual_pair_test`.
 - [x] **Conditional.** Prove `centered_suffices` given $D_n-M_n\to0$, $S_n\to0$ and an eventual fixed positive lower bound on $C_n+M_n$.
 
+### Analytic inputs
+
+[AnalyticInputs.lean](AnalyticInputs.lean)
+
+- [x] Prove that every nontrivial zero has $0<\Re s<1$ (`strip`), with no hypotheses.
+- [x] Define the actual multiplicities `zeroMult`, prove they are positive and give the local factorization.
+- [x] Reduce `ContourData h zeroMult` to A2 and A3 (`contour_of_inputs`).
+
 ### Gamma calibration and joint mismatch
 
 [GammaMismatch.lean](GammaMismatch.lean) · [Detailed analysis](GammaMismatch.md) · [Numerical verification](check_gamma_mismatch.py)
@@ -176,9 +194,9 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 
 ## Verification
 
-The source tree contains **18 modules, 931 named theorems and lemmas, and 787 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
+The source tree contains **19 modules, 940 named theorems and lemmas, and 791 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
 
-On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed.
+On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed. AnalyticInputs was compiled the same day and its four axiom reports list only the same three axioms.
 
 | Module | Named theorems and lemmas | Source axiom reports |
 |---|---:|---:|
@@ -200,7 +218,8 @@ On 16 December 2026, Lean compiled GammaMismatch against existing compiled depen
 | [FullPowers](FullPowers.lean) | 24 | 24 |
 | [PowerPairs](PowerPairs.lean) | 14 | 14 |
 | [GammaMismatch](GammaMismatch.lean) | 12 | 12 |
-| **Total** | **931** | **787** |
+| [AnalyticInputs](AnalyticInputs.lean) | 9 | 4 |
+| **Total** | **940** | **791** |
 
 ### Updating this checklist
 
@@ -478,5 +497,13 @@ Expand any module for links to its named theorems and lemmas in source order. Li
 
 - [`pack_power`](GammaMismatch.lean#L14) · [`parent_parts`](GammaMismatch.lean#L29) · [`joint`](GammaMismatch.lean#L44) · [`angular_nonneg`](GammaMismatch.lean#L48) · [`gamma_rotation`](GammaMismatch.lean#L56) · [`mismatch_energy`](GammaMismatch.lean#L68)
 - [`gamma_test`](GammaMismatch.lean#L72) · [`signed_test`](GammaMismatch.lean#L79) · [`angular_gram`](GammaMismatch.lean#L85) · [`gram_bounds`](GammaMismatch.lean#L90) · [`gram_suffices`](GammaMismatch.lean#L99) · [`eventual_gram`](GammaMismatch.lean#L106)
+
+</details>
+
+<details>
+<summary>AnalyticInputs.lean — 9 declarations</summary>
+
+- [`zero_re_pos`](AnalyticInputs.lean#L21) · [`zero_re_lt_one`](AnalyticInputs.lean#L78) · [`strip`](AnalyticInputs.lean#L84) · [`zeta_analyticOnNhd`](AnalyticInputs.lean#L92) · [`compl_one_preconnected`](AnalyticInputs.lean#L97) · [`zeta_order_ne_top`](AnalyticInputs.lean#L103)
+- [`zeroMult_pos`](AnalyticInputs.lean#L112) · [`zeroMult_spec`](AnalyticInputs.lean#L123) · [`contour_of_inputs`](AnalyticInputs.lean#L133)
 
 </details>

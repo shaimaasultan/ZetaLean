@@ -37,5 +37,7 @@ lake env lean -o .lake/build/lib/lean/FullPowers.olean FullPowers.lean
 if errorlevel 1 exit /b %ERRORLEVEL%
 lake env lean -o .lake/build/lib/lean/PowerPairs.olean PowerPairs.lean
 if errorlevel 1 exit /b %ERRORLEVEL%
-lake env lean GammaMismatch.lean
+lake env lean -o .lake/build/lib/lean/GammaMismatch.olean GammaMismatch.lean
+if errorlevel 1 exit /b %ERRORLEVEL%
+lake env lean AnalyticInputs.lean
 exit /b %ERRORLEVEL%

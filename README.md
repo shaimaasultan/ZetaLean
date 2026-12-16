@@ -48,6 +48,8 @@ The development uses the product in the Python code directly. It does not establ
 
 ## Lean proof checklist
 
+[AnalyticInputs.lean](AnalyticInputs.lean) proves analytic input A1 without hypotheses: every nontrivial zero lies in the open strip 0 < Re s < 1, and the actual order of vanishing of ζ at each zero is a positive integer. **contour_of_inputs** reduces `ContourData` for these multiplicities to the summability A2 and the contour remainder A3.
+
 [Proof checklist](LEAN_CHECKLIST.md) tracks completed results, conditional theorems, open analytic assumptions and the next contraction estimate. Its declaration index links to the Lean sources.
 
 ## What would prove the Riemann Hypothesis?
@@ -66,11 +68,13 @@ The script uses the workspace toolchain in tmp\leancheck when present. With a fr
 
     lake exe cache get Mathlib.NumberTheory.LSeries.RiemannZeta Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Tactic.FieldSimp Mathlib.Tactic.Linarith Mathlib.Tactic.GCongr Mathlib.Analysis.Calculus.ParametricIntervalIntegral Mathlib.Analysis.Complex.LocallyUniformLimit
     lake exe cache get Mathlib.Analysis.Fourier.AddCircle Mathlib.Analysis.InnerProductSpace.PiL2
+    lake exe cache get Mathlib.NumberTheory.LSeries.Nonvanishing Mathlib.Analysis.Analytic.Order Mathlib.Analysis.NormedSpace.Connected
     lake build PrimeScale PowerPairs GammaCells
     lake env lean PrimeLoss.lean
     lake env lean GammaMismatch.lean
+    lake env lean AnalyticInputs.lean
 
-Lean and mathlib are pinned to v4.24.0. The eighteen files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair and 12 joint mismatch axiom reports. Each should list only propext, Classical.choice and Quot.sound.
+Lean and mathlib are pinned to v4.24.0. The nineteen files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch and 4 analytic-input axiom reports. Each should list only propext, Classical.choice and Quot.sound.
 
 ## Local sources
 
