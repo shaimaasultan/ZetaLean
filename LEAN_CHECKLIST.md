@@ -47,7 +47,7 @@ These items can proceed independently of P1–P4. See [ArithmeticEnergy.md](Arit
 - [ ] **A2. Summability.** Prove `Mass center zeroMult`, the convergence of $\sum_\rho m_\rho/\max(1,|\rho-1/2|)^2$, from a zero-count estimate.
   Mathlib v4.24 has Jensen's formula (`MeromorphicOn.circleAverage_log_norm`) and Phragmén–Lindelöf, but no growth bound for ζ in the strip and no zero count. Planned steps:
   - [x] **A2.1** Lower bound on $\Re s\ge2$: $|\zeta(s)|\ge 2-\pi^2/6>0$ from the Dirichlet series. [`zeta_lower_bound`](AnalyticInputs.lean#L139) · [`zeta_lower_pos`](AnalyticInputs.lean#L171)
-  - [ ] **A2.2** Polynomial growth: $|\zeta(\sigma+it)|\le C(1+|t|)^{K}$ for $-1\le\sigma\le3$, $|t|\ge1$, from the integral representation for $\Re s>0$ and the functional equation with Stirling bounds for $\Re s\le0$.
+  - [x] **A2.2** Polynomial growth: $|\zeta(\sigma+it)|\le C_\delta(1+|t|)^2$ for $-1+\delta\le\sigma\le3$, $|t|\ge1$. [ZetaGrowth.lean](ZetaGrowth.lean) sums closed-form trapezoid errors for $x^{-s}$, continues ζ to $\Re s>-1$ off the real axis by the identity theorem and avoids Stirling. [`zeta_growth`](ZetaGrowth.lean#L339) · [`zeta_growth_strip`](ZetaGrowth.lean#L401) ($\sigma\ge-3/4$). The line $\Re s=-1$ is not reached, so A3.2 should use a line $\Re s=-1+\delta$ or one more Euler–Maclaurin term.
   - [ ] **A2.3** Local zero count: Jensen on discs centred at $2+iT$ gives at most $C\log(2+|T|)$ zeros, with multiplicity, in $|\Im s-T|\le1$.
   - [ ] **A2.4** Sum over unit heights: $\sum_\rho m_\rho/|\rho-1/2|^2\le\sum_T C\log(2+T)/(1+T^2)<\infty$, giving `Mass center zeroMult`.
 - [ ] **A3. Contour remainder.** Formalize the transform, contour shift, residues and uniform tail estimate. Supply the hypotheses of `contour_of_left` or prove `Controlled d (discrepancy d - signal d m)` directly.
@@ -167,6 +167,7 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 - [x] Define the actual multiplicities `zeroMult`, prove they are positive and give the local factorization.
 - [x] Reduce `ContourData h zeroMult` to A2 and A3 (`contour_of_inputs`).
 - [x] **A2.1.** Prove $|\zeta(s)|\ge2-\pi^2/6>0$ for $\Re s\ge2$ (`zeta_lower_bound`), the lower bound Jensen's formula needs at the disc centres.
+- [x] **A2.2.** [ZetaGrowth.lean](ZetaGrowth.lean): bound the trapezoid error $|T_n(s)|\le|s(s+1)|n^{-\sigma-2}/12$ (`trap_bound`), prove $\zeta(s)=1/(s-1)+1/2+\sum_n T_n(s)$ for $\Re s>1$ (`zeta_trap`), extend it to $\Re s>-1$, $|\Im s|>1/2$ (`zeta_eq_zetaTrap`) and derive $|\zeta(s)|\le C_\delta(1+|t|)^2$ (`zeta_growth`).
 
 ### Gamma calibration and joint mismatch
 
@@ -195,9 +196,9 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 
 ## Verification
 
-The source tree contains **19 modules, 943 named theorems and lemmas, and 793 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
+The source tree contains **20 modules, 957 named theorems and lemmas, and 798 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
 
-On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed. AnalyticInputs was compiled the same day and its six axiom reports list only the same three axioms.
+On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed. AnalyticInputs and ZetaGrowth were compiled the same day and their eleven axiom reports list only the same three axioms.
 
 | Module | Named theorems and lemmas | Source axiom reports |
 |---|---:|---:|
@@ -220,7 +221,8 @@ On 16 December 2026, Lean compiled GammaMismatch against existing compiled depen
 | [PowerPairs](PowerPairs.lean) | 14 | 14 |
 | [GammaMismatch](GammaMismatch.lean) | 12 | 12 |
 | [AnalyticInputs](AnalyticInputs.lean) | 12 | 6 |
-| **Total** | **943** | **793** |
+| [ZetaGrowth](ZetaGrowth.lean) | 14 | 5 |
+| **Total** | **957** | **798** |
 
 ### Updating this checklist
 
@@ -506,5 +508,14 @@ Expand any module for links to its named theorems and lemmas in source order. Li
 
 - [`zero_re_pos`](AnalyticInputs.lean#L23) · [`zero_re_lt_one`](AnalyticInputs.lean#L80) · [`strip`](AnalyticInputs.lean#L86) · [`zeta_analyticOnNhd`](AnalyticInputs.lean#L94) · [`compl_one_preconnected`](AnalyticInputs.lean#L99) · [`zeta_order_ne_top`](AnalyticInputs.lean#L105)
 - [`zeroMult_pos`](AnalyticInputs.lean#L114) · [`zeroMult_spec`](AnalyticInputs.lean#L125) · [`zeta_lower_const_pos`](AnalyticInputs.lean#L134) · [`zeta_lower_bound`](AnalyticInputs.lean#L139) · [`zeta_lower_pos`](AnalyticInputs.lean#L171) · [`contour_of_inputs`](AnalyticInputs.lean#L178)
+
+</details>
+
+<details>
+<summary>ZetaGrowth.lean — 14 declarations</summary>
+
+- [`hasDerivAt_rpowC`](ZetaGrowth.lean#L22) · [`hasDerivAt_prim`](ZetaGrowth.lean#L33) · [`trap_bound`](ZetaGrowth.lean#L43) · [`summable_shift_rpow`](ZetaGrowth.lean#L130) · [`trap_le`](ZetaGrowth.lean#L138) · [`trap_summable`](ZetaGrowth.lean#L142)
+- [`prim_tendsto`](ZetaGrowth.lean#L150) · [`zeta_trap`](ZetaGrowth.lean#L163) · [`trap_differentiableAt`](ZetaGrowth.lean#L221) · [`zetaTrap_differentiableAt`](ZetaGrowth.lean#L235) · [`zeta_eqOn`](ZetaGrowth.lean#L290) · [`zeta_eq_zetaTrap`](ZetaGrowth.lean#L305)
+- [`zeta_growth`](ZetaGrowth.lean#L339) · [`zeta_growth_strip`](ZetaGrowth.lean#L401)
 
 </details>

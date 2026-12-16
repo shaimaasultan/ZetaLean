@@ -40,4 +40,6 @@ if errorlevel 1 exit /b %ERRORLEVEL%
 lake env lean -o .lake/build/lib/lean/GammaMismatch.olean GammaMismatch.lean
 if errorlevel 1 exit /b %ERRORLEVEL%
 lake env lean AnalyticInputs.lean
+if errorlevel 1 exit /b %ERRORLEVEL%
+lake env lean ZetaGrowth.lean
 exit /b %ERRORLEVEL%
