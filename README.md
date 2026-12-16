@@ -58,6 +58,8 @@ The development uses the product in the Python code directly. It does not establ
 
 [ZetaLogDeriv.lean](ZetaLogDeriv.lean) proves step A3.2. **borel_caratheodory** derives the Borel–Carathéodory bound for a derivative from Mathlib's Schwarz lemma and Cauchy estimate. **factor_zeros** divides an analytic function by its zeros on a set, each to its full multiplicity. **landau** combines them with a primitive of g′/g on a disc and the maximum modulus principle: f′/f minus the partial fractions of the nearby zeros is O(log(M/m) + N). Applied to ζ on discs around 2 + iT, **zeta_logDeriv_left** gives ‖ζ′/ζ‖ ≤ C log(2 + |t|) on the line Re s = −1/2. **zeta_logDeriv_heights** finds, near every height |T₀| ≥ 5, a height T where ζ has no zeros for −1/2 ≤ Re s ≤ 2 and ‖ζ′/ζ‖ ≤ C log²(1 + |T₀|).
 
+[ZetaResidue.lean](ZetaResidue.lean) proves step A3.3. Mathlib has Cauchy's theorem for rectangles but no residue theorem. **rectInt_inv** computes ∮ dz/(z − a) = 2πi around a rectangle from branches of the logarithm, and **rect_residue** subtracts principal parts and applies Cauchy's theorem to the rest. (s − 1)ζ(s) and W_h are shown to be entire, and **zeta_rect** gives, for the rectangle with corners −1/2 − iT₁ and 2 + iT₂ between zero-free heights, ∮ −ζ′/ζ(s) W_h(s − 1/2) e^((s−1/2)t) ds = 2πi (W_h(1/2) e^(t/2) − Σ_ρ m_ρ W_h(ρ − 1/2) e^((ρ−1/2)t)), summed over the zeros inside with multiplicity.
+
 [Proof checklist](LEAN_CHECKLIST.md) tracks completed results, conditional theorems, open analytic assumptions and the next contraction estimate. Its declaration index links to the Lean sources.
 
 ## What would prove the Riemann Hypothesis?
@@ -80,6 +82,7 @@ The script uses the workspace toolchain in tmp\leancheck when present. With a fr
     lake exe cache get Mathlib.Analysis.Calculus.MeanValue Mathlib.Analysis.SpecialFunctions.Pow.Deriv Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics Mathlib.Analysis.Complex.RealDeriv Mathlib.Analysis.Complex.Convex Mathlib.Analysis.PSeries Mathlib.Analysis.Complex.JensenFormula
     lake exe cache get Mathlib.Analysis.Fourier.Inversion Mathlib.Analysis.SpecialFunctions.ImproperIntegrals Mathlib.NumberTheory.LSeries.Dirichlet
     lake exe cache get Mathlib.Analysis.Complex.Schwarz Mathlib.Analysis.Complex.HasPrimitives Mathlib.Analysis.Calculus.LogDeriv
+    lake exe cache get Mathlib.Analysis.Complex.CauchyIntegral Mathlib.Analysis.Complex.RemovableSingularity
     lake build PrimeScale PowerPairs GammaCells
     lake env lean PrimeLoss.lean
     lake env lean GammaMismatch.lean
@@ -87,9 +90,10 @@ The script uses the workspace toolchain in tmp\leancheck when present. With a fr
     lake env lean ZetaGrowth.lean
     lake env lean -o .lake/build/lib/lean/ZetaZeros.olean ZetaZeros.lean
     lake env lean ZetaContour.lean
-    lake env lean ZetaLogDeriv.lean
+    lake env lean -o .lake/build/lib/lean/ZetaLogDeriv.olean ZetaLogDeriv.lean
+    lake env lean ZetaResidue.lean
 
-Lean and mathlib are pinned to v4.24.0. The twenty-three files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input, 5 growth, 6 zero-count, 4 contour and 8 log-derivative axiom reports. Each should list only propext, Classical.choice and Quot.sound.
+Lean and mathlib are pinned to v4.24.0. The twenty-four files print 473 original, 7 energy, 8 arithmetic growth, 10 prime refinement, 15 cross-term, 8 joint, 13 correlation, 13 single-function, 14 scale, 13 loss, 12 shift, 9 calibration, 24 cycle, 76 fold, 42 signed-error, 24 full prime-power, 14 signed pair, 12 joint mismatch, 6 analytic-input, 5 growth, 6 zero-count, 4 contour, 8 log-derivative and 6 residue axiom reports. Each should list only propext, Classical.choice and Quot.sound.
 
 ## Local sources
 

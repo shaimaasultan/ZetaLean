@@ -54,7 +54,7 @@ These items can proceed independently of P1–P4. See [ArithmeticEnergy.md](Arit
   Planned steps, reusing A2.2 and A2.3:
   - [x] **A3.1** Identify the kernel transform of $-\zeta'/\zeta$ on $\Re s=2$ with the prime-power sum: with $s=2+2\pi i\xi$, $\int(-\zeta'/\zeta)(s)W_h(s-1/2)e^{(s-1/2)t}\,d\xi=$ `primeSum h t`. [ZetaContour.lean](ZetaContour.lean) computes the Laplace transform of the triangle, inverts it by Fourier inversion on vertical lines and exchanges the von Mangoldt series with the integral. [`tri_laplace`](ZetaContour.lean#L124) · [`tri_inversion`](ZetaContour.lean#L243) · [`prime_line`](ZetaContour.lean#L341)
   - [x] **A3.2** Bounds for $\zeta'/\zeta$, by a Landau lemma built from Mathlib's Schwarz lemma (Borel–Carathéodory), primitives on discs and the maximum modulus principle, applied on discs of radius $11/4$ around $2+iT$ with A2.1–A2.3. The left line is $\Re s=-1/2$, inside the A2.2 region and still left of every nontrivial zero: $\|\zeta'/\zeta(-1/2+iv)\|\le C\log(2+|v|)$. Near every height $|T_0|\ge5$ there is a height $T$ with no zeros on $-1/2\le\Re s\le2$ and $\|\zeta'/\zeta\|\le C\log^2(1+|T_0|)$ there. [`borel_caratheodory`](ZetaLogDeriv.lean#L22) · [`factor_zeros`](ZetaLogDeriv.lean#L113) · [`landau`](ZetaLogDeriv.lean#L199) · [`zeta_local`](ZetaLogDeriv.lean#L433) · [`zeta_logDeriv_left`](ZetaLogDeriv.lean#L575) · [`zeta_logDeriv_heights`](ZetaLogDeriv.lean#L683)
-  - [ ] **A3.3** Rectangle contour shift from $\Re s=2$ to $\Re s=-1/2$ with residues at the pole and at each zero (Cauchy's theorem for rectangles is in Mathlib; the residue bookkeeping is not).
+  - [x] **A3.3** Residue theorem on the rectangle $-1/2\le\Re s\le2$, $-T_1\le\Im s\le T_2$ between zero-free heights: $\oint -\frac{\zeta'}{\zeta}(s)W_h(s-\tfrac12)e^{(s-1/2)t}ds=2\pi i\big(W_h(\tfrac12)e^{t/2}-\sum_\rho m_\rho W_h(\rho-\tfrac12)e^{(\rho-1/2)t}\big)$. Mathlib has Cauchy's theorem for rectangles; $\oint dz/(z-a)=2\pi i$ is computed from branches of $\log$, and the principal parts are subtracted using the factorization of $(s-1)\zeta(s)$. [`rectInt_inv`](ZetaResidue.lean#L60) · [`rect_residue`](ZetaResidue.lean#L214) · [`zetaE_analyticAt`](ZetaResidue.lean#L267) · [`weight_differentiable`](ZetaResidue.lean#L309) · [`zeta_rect`](ZetaResidue.lean#L380)
   - [ ] **A3.4** Continuity of `signal h zeroMult`, the decomposition and the tail bound, then apply `contour_of_left`. From the line $\Re s=-1/2$ the remainder is $O(e^{-t})$ rather than $O(e^{-3t/2})$, so `contour_of_left` needs its exponent $3/2$ replaced by $1$ (`control_left` accepts any nonnegative exponent).
 - [ ] **A4. Higher prime powers.** Formalize the written prime-power estimate as `Controlled d (higherPowers d)`. This separate input is needed for the prime-only route. FullPowers.edge_subexp_iff bypasses it.
 - [ ] **A5. Assemble the final theorem.** Apply one proved implication using verified inputs and an unconditional arithmetic bound. Check the final theorem has type `RiemannHypothesis` with no remaining premises. Audit its axioms and run the full check script.
@@ -172,6 +172,7 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 - [x] **A2.4.** Prove `mass : Mass center zeroMult`. **A2 is complete**: `contour_of_tail` builds `ContourData h zeroMult` from the A3 tail estimate alone.
 - [x] **A3.1.** [ZetaContour.lean](ZetaContour.lean): prove the Re s = 2 integral of the kernel against $-\zeta'/\zeta$ is the prime-power sum (`prime_line`), the term $I_2=-Q_h$ of ArithmeticEnergy.md, Section 1.
 - [x] **A3.2.** [ZetaLogDeriv.lean](ZetaLogDeriv.lean): prove Landau's lemma for the logarithmic derivative (`landau`) and the two ζ′/ζ bounds the contour shift needs (`zeta_logDeriv_left`, `zeta_logDeriv_heights`).
+- [x] **A3.3.** [ZetaResidue.lean](ZetaResidue.lean): prove the residue theorem for $-\zeta'/\zeta\cdot W_h\cdot e^{zt}$ on rectangles between zero-free heights (`zeta_rect`).
 
 ### Gamma calibration and joint mismatch
 
@@ -200,9 +201,9 @@ Source for this section and the next two sections is [ZetaLean.lean](ZetaLean.le
 
 ## Verification
 
-The source tree contains **23 modules, 996 named theorems and lemmas, and 816 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
+The source tree contains **24 modules, 1027 named theorems and lemmas, and 822 explicit axiom reports**. Reports are selected checks and do not measure how close the project is to proving RH. Definitions and numerical tests are excluded from the declaration count.
 
-On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed. AnalyticInputs, ZetaGrowth, ZetaZeros, ZetaContour and ZetaLogDeriv were compiled the same day and their twenty-nine axiom reports list only the same three axioms.
+On 16 December 2026, Lean compiled GammaMismatch against existing compiled dependencies. A combined Lean.CollectAxioms audit of 930 public declarations and the private helper punctured_open returned only propext, Classical.choice and Quot.sound. This checks dependencies of the statements and leaves explicit hypotheses in place. A clean rebuild was not performed. AnalyticInputs, ZetaGrowth, ZetaZeros, ZetaContour, ZetaLogDeriv and ZetaResidue were compiled the same day and their thirty-five axiom reports list only the same three axioms.
 
 | Module | Named theorems and lemmas | Source axiom reports |
 |---|---:|---:|
@@ -229,7 +230,8 @@ On 16 December 2026, Lean compiled GammaMismatch against existing compiled depen
 | [ZetaZeros](ZetaZeros.lean) | 9 | 6 |
 | [ZetaContour](ZetaContour.lean) | 16 | 4 |
 | [ZetaLogDeriv](ZetaLogDeriv.lean) | 14 | 8 |
-| **Total** | **996** | **816** |
+| [ZetaResidue](ZetaResidue.lean) | 31 | 6 |
+| **Total** | **1027** | **822** |
 
 ### Updating this checklist
 
@@ -550,5 +552,17 @@ Expand any module for links to its named theorems and lemmas in source order. Li
 - [`borel_caratheodory`](ZetaLogDeriv.lean#L22) · [`factor_zeros`](ZetaLogDeriv.lean#L113) · [`logDeriv_factored`](ZetaLogDeriv.lean#L176) · [`landau`](ZetaLogDeriv.lean#L199) · [`zeta_disc_bound`](ZetaLogDeriv.lean#L358) · [`zeta_disc_zeros`](ZetaLogDeriv.lean#L392)
 - [`zeta_local`](ZetaLogDeriv.lean#L433) · [`disc_zero_facts`](ZetaLogDeriv.lean#L535) · [`zeta_ne_zero_left`](ZetaLogDeriv.lean#L558) · [`logDeriv_continuousAt`](ZetaLogDeriv.lean#L569) · [`zeta_logDeriv_left`](ZetaLogDeriv.lean#L575) · [`exists_far_point`](ZetaLogDeriv.lean#L639)
 - [`heights_arith`](ZetaLogDeriv.lean#L663) · [`zeta_logDeriv_heights`](ZetaLogDeriv.lean#L683)
+
+</details>
+
+<details>
+<summary>ZetaResidue.lean — 31 declarations</summary>
+
+- [`path_integral`](ZetaResidue.lean#L24) · [`hasDerivAt_log_sub`](ZetaResidue.lean#L37) · [`hasDerivAt_log_neg_sub`](ZetaResidue.lean#L41) · [`log_sub_log_neg_of_im_pos`](ZetaResidue.lean#L50) · [`log_neg_sub_log_of_im_neg`](ZetaResidue.lean#L55) · [`rectInt_inv`](ZetaResidue.lean#L60)
+- [`bd_sub_rect`](ZetaResidue.lean#L115) · [`mem_bd_horiz`](ZetaResidue.lean#L117) · [`mem_bd_vert`](ZetaResidue.lean#L128) · [`rectIntegrable_of_continuousOn`](ZetaResidue.lean#L147) · [`rectInt_congr`](ZetaResidue.lean#L155) · [`rectInt_add`](ZetaResidue.lean#L163)
+- [`rectInt_const_mul`](ZetaResidue.lean#L172) · [`RectIntegrable.add`](ZetaResidue.lean#L178) · [`RectIntegrable.const_mul`](ZetaResidue.lean#L182) · [`rectInt_sum`](ZetaResidue.lean#L186) · [`rect_residue`](ZetaResidue.lean#L214) · [`zetaE_one`](ZetaResidue.lean#L257)
+- [`zetaE_eq`](ZetaResidue.lean#L259) · [`zetaE_eventuallyEq`](ZetaResidue.lean#L262) · [`zetaE_analyticAt`](ZetaResidue.lean#L267) · [`zetaE_eq_zero_iff`](ZetaResidue.lean#L280) · [`zetaE_order`](ZetaResidue.lean#L287) · [`weight_eq_dslope`](ZetaResidue.lean#L298)
+- [`weight_differentiable`](ZetaResidue.lean#L309) · [`phi_differentiable`](ZetaResidue.lean#L321) · [`dslope_phi_differentiable`](ZetaResidue.lean#L328) · [`zetaE_order_ne_top`](ZetaResidue.lean#L333) · [`zetaE_orderNat`](ZetaResidue.lean#L340) · [`logDeriv_zeta_split`](ZetaResidue.lean#L351)
+- [`zeta_rect`](ZetaResidue.lean#L380)
 
 </details>
