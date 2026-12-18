@@ -10,6 +10,12 @@ A checked box records the statement described beside it. **Conditional** means L
 
 ## Open proof obligations
 
+### Fixed-width route to A5.2
+
+- [ ] **E1. Signed distinct-prime estimate.** At $h=1/(2\pi)$, prove for every $\varepsilon>0$ that eventually $I_n\le O_n+B_\varepsilon e^{\varepsilon hn}$ for some $B_\varepsilon\ge0$. The [band criterion](ZetaEdgeCorrelation.md) is equivalent to RH and covers full energy. It bypasses P1-F and P2-F.
+- [ ] **E2. Alternative sign route.** Prove eventual $I_n\le O_n$ directly from the prime weights. Either E1 or E2 suffices. The numerical sample alone cannot establish either.
+- [ ] **E3. Formalize the written estimates.** Prove diagonal divergence and the relative band estimate from unconditional Chebyshev bounds. This would discharge the extra hypothesis in `sign_iff_of_diag_growth` and quantify relative cancellation. It does not imply E1.
+
 ### Proposed intermediate comparisons
 
 - [ ] **P1-F. Full prime powers.** For a fixed calibrated $d>0$, prove the eventual inequality in [FullPowers.exact_test](../lean/FullPowers.lean) for the actual von Mangoldt distribution. The sufficient test is $2(P(X)+P(Y))\le B_n$ with the full-power vectors and budget in [the analysis](FullPowers.md). Here $P$ sums squared magnitudes at $0,\pm1$. Establish the bound beyond a threshold for all parent indices or exhibit a sequence of actual violations. The ten checks are finite evidence.
@@ -189,6 +195,15 @@ Source for this section and the next two sections is [ZetaLean.lean](../lean/Zet
 - [x] Prove that the common Gamma phase preserves both costs and that the calibrated joint comparison is equivalent to P1-F. Relate the comparison to the signed distinct-prime test.
 - [x] **Conditional.** Bound angular cost by the Gram determinant for nonpositive inner product. Derive eventual contraction from the three explicit hypotheses of `eventual_gram`.
 
+### Fixed-width edge correlations
+
+[Lean module](../lean/ZetaEdgeCorrelation.lean) · [Detailed analysis](ZetaEdgeCorrelation.md) · [Numerical checks](../script/check_edge_correlation.py)
+
+- [x] Prove the calibrated width satisfies $3h<\log 2$ and eliminate all cross products between distinct powers of one prime.
+- [x] Integrate ordered products on the exact cell and prove the diagonal and uniformly bounded-degree pair families are subexponential.
+- [x] Prove the outer band is nonpositive before reversing its sign. Pairs at log distance at least $3h$ vanish.
+- [x] Derive the one-sided RH equivalence and the sufficient sign test. The converse sign implication assumes diagonal divergence.
+
 ### Paper results
 
 The [paper proof plan](PAPER_PROOF_PLAN.md) distinguishes the written estimates from their Lean counterparts. The [declaration index](#declaration-index) lists each statement and its location. These tasks track the limits of the current arguments.
@@ -197,12 +212,13 @@ The [paper proof plan](PAPER_PROOF_PLAN.md) distinguishes the written estimates 
 - [ ] **Gamma and mirror tests.** Remove the horizontal uniqueness hypothesis of [GaussianBands](GaussianBands.md) or prove the required gamma reality at every relevant zero. The bounded-height calculation in the notes has limited scope.
 - [ ] **Collective cancellation.** Control the exceptional intervals in [CollectivePhase](CollectivePhase.md) and the nonzero limit in [DyadicMirror](DyadicMirror.md) if pursuing these arguments.
 - [ ] **Transfer.** Extend the exclusion near the strip edges in [MirrorStrip](MirrorStrip.md) to the required half-width. A statement at a shifted argument does not settle the original argument.
-- [x] Verify all 52 default targets and audit their compiled constants. [Full build record](#full-build-record)
+- [x] Verify all 53 default targets and audit their compiled constants. [Full build record](#full-build-record)
 
 ### Evidence that has a different status
 
 | Finding | Evidence | Remaining limitation |
-|---|---|---|
+| Relative band error $O_h((nh)^{-10})$ and diagonal of order $nh$ | [Written estimates](ZetaEdgeCorrelation.md) | Absolute subexponential control remains open. |
+| Signed sum nonpositive for cells 1–52 | [Numerical test](../script/check_edge_correlation.py) | Floating-point test on finitely many cells. |
 | Relative magnitude agreement and phase opposition for $k=0,\pm1$ | [Written prime number theorem argument](PrimeFold.md) | The scaled limits are inputs in Lean. Relative convergence alone does not control absolute energy. |
 | Nonvanishing RMS endpoint gap in the prime-only model | [Written prime-square argument](PrimeError.md) | The continuation and lower bound remain outside Lean. A raw gap tending to zero is not the current target. |
 | 31 of 31 tested simultaneous comparisons decreased | [Finite prime calculations](../script/check_fold_joint.py) | A separate calibrated counterexample rules out a universal statement including the initial cell. |
@@ -218,9 +234,13 @@ The [paper proof plan](PAPER_PROOF_PLAN.md) distinguishes the written estimates 
 
 ## Verification
 
-The [Lake configuration](../lakefile.toml) and [Windows check script](../check.cmd) use one target list for all 52 Lean files. See [verification instructions](../README.md#verification). The [checklist script](../script/check_checklist.py) checks for missing or duplicate targets and can run the full build and compiled axiom audit with `python script/check_checklist.py --audit`.
+The [Lake configuration](../lakefile.toml) and [Windows check script](../check.cmd) use one target list for all 53 Lean files. See [verification instructions](../README.md#verification). The [checklist script](../script/check_checklist.py) checks for missing or duplicate targets and can run the full build and compiled axiom audit with `python script/check_checklist.py --audit`.
 
 ### Full build record
+
+**17 December 2026 · Lean and mathlib v4.24.0 · Windows.** The default build compiled ZetaEdgeCorrelation with 27 new results and reused the previously built 52 project modules. The combined audit imported all 53 modules together and checked 2,711 compiled constants, including private and generated helpers. All 997 individual reports and the combined audit listed only `propext`, `Classical.choice` and `Quot.sound`. No compiler warnings or errors were reported. The source index covers 1,268 named theorems and lemmas and 424 other declarations. A5.2 remains open.
+
+### Previous 52-module build
 
 **17 December 2026 · Lean and mathlib v4.24.0 · Windows.** The first `lake build` in this checkout compiled all 52 project modules from source in a fresh project build directory. The external packages came from an existing local cache with the same dependency manifest. No project proof files were changed.
 
@@ -253,7 +273,7 @@ Counts cover named declarations in tracked Lean source. A report counts a `#prin
 
 | Scope | Files | Theorems and lemmas | Other declarations | Axiom reports |
 |---|---:|---:|---:|---:|
-| Default targets | 52 | 1241 | 414 | 970 |
+| Default targets | 53 | 1268 | 424 | 997 |
 
 ## Declaration index
 
@@ -1282,11 +1302,32 @@ Expand a file to see results in source order and a separate list of definitions,
 
 </details>
 
+[ZetaEdgeCorrelation.lean](../lean/ZetaEdgeCorrelation.lean) · [Fixed-width signed edge correlation](ZetaEdgeCorrelation.md)
+
+<details>
+<summary>ZetaEdgeCorrelation — 27 results, 10 other declarations, 27 axiom reports</summary>
+
+**Results**
+
+- [`gamma_edge_width`](../lean/ZetaEdgeCorrelation.lean#L11) · [`width_pos`](../lean/ZetaEdgeCorrelation.lean#L15) · [`width_small`](../lean/ZetaEdgeCorrelation.lean#L17) · [`term_support`](../lean/ZetaEdgeCorrelation.lean#L28) · [`pair_support`](../lean/ZetaEdgeCorrelation.lean#L50)
+- [`same_prime_disjoint`](../lean/ZetaEdgeCorrelation.lean#L56) · [`far_nonpos`](../lean/ZetaEdgeCorrelation.lean#L83) · [`edge_finite`](../lean/ZetaEdgeCorrelation.lean#L101) · [`term_cont`](../lean/ZetaEdgeCorrelation.lean#L115) · [`edge_energy_raw`](../lean/ZetaEdgeCorrelation.lean#L119)
+- [`integrated_pairs`](../lean/ZetaEdgeCorrelation.lean#L141) · [`pair_far`](../lean/ZetaEdgeCorrelation.lean#L163) · [`edge_energy_split`](../lean/ZetaEdgeCorrelation.lean#L176) · [`term_square`](../lean/ZetaEdgeCorrelation.lean#L194) · [`diag_bound`](../lean/ZetaEdgeCorrelation.lean#L225)
+- [`diagonal_subexp`](../lean/ZetaEdgeCorrelation.lean#L254) · [`edge_pair_iff_subexp`](../lean/ZetaEdgeCorrelation.lean#L271) · [`edge_pair_iff_rh`](../lean/ZetaEdgeCorrelation.lean#L290) · [`rh_of_edge_pair_bound`](../lean/ZetaEdgeCorrelation.lean#L294) · [`pair_zero`](../lean/ZetaEdgeCorrelation.lean#L298)
+- [`band_split`](../lean/ZetaEdgeCorrelation.lean#L313) · [`outer_credit`](../lean/ZetaEdgeCorrelation.lean#L325) · [`band_criterion`](../lean/ZetaEdgeCorrelation.lean#L336) · [`sparse_bound`](../lean/ZetaEdgeCorrelation.lean#L348) · [`sparse_subexp`](../lean/ZetaEdgeCorrelation.lean#L365)
+- [`sign_suffices`](../lean/ZetaEdgeCorrelation.lean#L379) · [`sign_iff_of_diag_growth`](../lean/ZetaEdgeCorrelation.lean#L386)
+
+**Other declarations**
+
+- [`width`](../lean/ZetaEdgeCorrelation.lean#L9) · [`term`](../lean/ZetaEdgeCorrelation.lean#L25) · [`cellTerm`](../lean/ZetaEdgeCorrelation.lean#L109) · [`diagMean`](../lean/ZetaEdgeCorrelation.lean#L110) · [`crossMean`](../lean/ZetaEdgeCorrelation.lean#L112)
+- [`pair`](../lean/ZetaEdgeCorrelation.lean#L156) · [`distinct`](../lean/ZetaEdgeCorrelation.lean#L159) · [`edgeCap`](../lean/ZetaEdgeCorrelation.lean#L192) · [`band`](../lean/ZetaEdgeCorrelation.lean#L306) · [`sparseAbs`](../lean/ZetaEdgeCorrelation.lean#L344)
+
+</details>
+
 ## File inventory
 
-All 192 tracked files are covered. The 52 Lean files are linked in the [declaration index](#declaration-index). The remaining files are listed below.
+All 195 tracked files are covered. The 53 Lean files are linked in the [declaration index](#declaration-index). The remaining files are listed below.
 
-### Documents (80)
+### Documents (81)
 
 - [`A Kernel–Lattice Criterion Equivalent to the Riemann Hypothesis2.pdf`](A%20Kernel%E2%80%93Lattice%20Criterion%20Equivalent%20to%20the%20Riemann%20Hypothesis2.pdf)
 - [`AlternatingLock.md`](AlternatingLock.md)
@@ -1367,15 +1408,17 @@ All 192 tracked files are covered. The 52 Lean files are linked in the [declarat
 - [`TorusSine.md`](TorusSine.md)
 - [`TwoResidues.md`](TwoResidues.md)
 - [`XiCancellation.md`](XiCancellation.md)
+- [`ZetaEdgeCorrelation.md`](ZetaEdgeCorrelation.md)
 - [`continuum2.pdf`](continuum2.pdf)
 
-### Scripts (46)
+### Scripts (47)
 
 - [`check_alternating_lock.py`](../script/check_alternating_lock.py)
 - [`check_centered_wave.py`](../script/check_centered_wave.py)
 - [`check_checklist.py`](../script/check_checklist.py)
 - [`check_collective.py`](../script/check_collective.py)
 - [`check_completion_correction.py`](../script/check_completion_correction.py)
+- [`check_edge_correlation.py`](../script/check_edge_correlation.py)
 - [`check_energy.py`](../script/check_energy.py)
 - [`check_fold_entries.py`](../script/check_fold_entries.py)
 - [`check_fold_joint.py`](../script/check_fold_joint.py)

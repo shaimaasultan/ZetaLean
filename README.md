@@ -4,6 +4,10 @@
 
 [Proof checklist](documents/LEAN_CHECKLIST.md) · [All Lean results](documents/LEAN_CHECKLIST.md#declaration-index) · [File inventory](documents/LEAN_CHECKLIST.md#file-inventory) · [Verification](#verification)
 
+## Fixed-width signed edge correlations
+
+[Detailed mathematical analysis](documents/ZetaEdgeCorrelation.md) splits the full cell energy into a diagonal and two signed bands. The [Lean proof](lean/ZetaEdgeCorrelation.lean) eliminates same-prime cross terms and proves the remaining one-sided bound equivalent to RH. The [numerical check](script/check_edge_correlation.py) covers 52 cells. The eventual bound remains open.
+
 ## Paper results and research notes
 
 The [paper proof plan](documents/PAPER_PROOF_PLAN.md) covers residue tests, Gaussian mirrors, collective cancellation and strip transfer. The [paper modules](documents/LEAN_CHECKLIST.md#paper-results) now build alongside the arithmetic modules.
@@ -93,7 +97,7 @@ lake exe cache get
 lake build
 ```
 
-On Windows, `.\check.cmd` runs the same default build. All 52 tracked Lean sources are default targets. The [full verification](documents/LEAN_CHECKLIST.md#full-build-record) passed with no compiler warnings or errors and no unexpected axioms. See the [checklist](documents/LEAN_CHECKLIST.md#verification) for the verification record and [source counts](documents/LEAN_CHECKLIST.md#source-coverage).
+On Windows, `.\check.cmd` runs the same default build. All 53 tracked Lean sources are default targets. The [full verification](documents/LEAN_CHECKLIST.md#full-build-record) passed with no compiler warnings or errors and no unexpected axioms. See the [checklist](documents/LEAN_CHECKLIST.md#verification) for the verification record and [source counts](documents/LEAN_CHECKLIST.md#source-coverage).
 
 With Python 3.11 or later, run `python script/check_checklist.py` to check the target list, source inventory, declaration index and local documentation links. Add `--audit` to run the build and inspect the axiom dependencies of every compiled project constant, including private and generated declarations. The audit fails on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
 

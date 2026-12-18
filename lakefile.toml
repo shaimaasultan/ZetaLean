@@ -53,6 +53,7 @@ defaultTargets = [
   "PaperKernel",
   "PrimeMirror",
   "RectangleLock",
+  "ZetaEdgeCorrelation",
 ]
 
 [[require]]
@@ -266,4 +267,8 @@ srcDir = "lean"
 
 [[lean_lib]]
 name = "RectangleLock"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "ZetaEdgeCorrelation"
 srcDir = "lean"
