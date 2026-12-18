@@ -10,80 +10,107 @@ rev = "v4.24.0"
 [[lean_lib]]
 name = "ZetaLean"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "NormalizedEnergy"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "ArithmeticGrowth"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "PrimeRefinement"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "PrimeCrossTerms"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "PrimeJoint"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "PrimeCorrelation"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "PrimeSingle"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "PrimeScale"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "PrimeLoss"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "PrimeShift"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "GammaCells"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "PrimeCycles"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "PrimeFold"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "PrimeError"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "FullPowers"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "PowerPairs"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "GammaMismatch"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "AnalyticInputs"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "ZetaGrowth"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "ZetaZeros"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "ZetaContour"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "ZetaLogDeriv"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "ZetaResidue"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "ZetaExplicit"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "ZetaHigher"
 
+srcDir = "lean"
 [[lean_lib]]
 name = "ZetaFinal"
+srcDir = "lean"
