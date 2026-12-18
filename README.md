@@ -8,6 +8,26 @@
 
 [Detailed mathematical analysis](documents/ZetaEdgeCorrelation.md) splits the full cell energy into a diagonal and two signed bands. The [Lean proof](lean/ZetaEdgeCorrelation.lean) eliminates same-prime cross terms and proves the remaining one-sided bound equivalent to RH. The [numerical check](script/check_edge_correlation.py) covers 52 cells. The eventual bound remains open.
 
+## Reciprocal folding and the E2 sign test
+
+[Detailed mathematical analysis](documents/ZetaEdgeFold.md) separates changes of width from translations along the lattice. The [Lean proof](lean/ZetaEdgeFold.lean) derives the exact signed recurrence and a sufficient eight-cell test. The [numerical check](script/check_edge_fold.py) tests 92 cells. Eventual dominance for the actual prime weights remains open.
+
+## Wide folding at $h=\pi/2$
+
+[Detailed mathematical analysis](documents/ZetaWideFold.md) treats the full $2\pi$ translation with $q=e^{-\pi}$. The [Lean proof](lean/ZetaWideFold.lean) bounds same-prime overlap and derives the corrected sign criterion. The [numerical check](script/check_wide_fold.py) covers ten cells. Eventual dominance remains open.
+
+## Full-cycle paired surplus
+
+[Detailed mathematical analysis](documents/ZetaCycleSurplus.md) · [Lean proof](lean/ZetaCycleSurplus.lean)
+
+At $h=\pi/2$, the same-base correction decays exponentially. Lean removes it from the eventual positivity test and exhibits a negative paired surplus for comparison channels satisfying the folding laws. E2-W remains open for the prime-power weights.
+
+## Half-cycle phase separation
+
+[Detailed mathematical analysis](documents/ZetaHalfCycle.md) · [Lean proof](lean/ZetaHalfCycle.lean)
+
+A $\pi$ shift reverses the phase of odd-integer frequency gaps. Lean decomposes the paired surplus into four half-cycles and gives the exact condition on the sum and difference of shifted prime correlations. The required arithmetic bound remains open.
+
 ## Paper results and research notes
 
 The [paper proof plan](documents/PAPER_PROOF_PLAN.md) covers residue tests, Gaussian mirrors, collective cancellation and strip transfer. The [paper modules](documents/LEAN_CHECKLIST.md#paper-results) now build alongside the arithmetic modules.
@@ -97,7 +117,7 @@ lake exe cache get
 lake build
 ```
 
-On Windows, `.\check.cmd` runs the same default build. All 53 tracked Lean sources are default targets. The [full verification](documents/LEAN_CHECKLIST.md#full-build-record) passed with no compiler warnings or errors and no unexpected axioms. See the [checklist](documents/LEAN_CHECKLIST.md#verification) for the verification record and [source counts](documents/LEAN_CHECKLIST.md#source-coverage).
+On Windows, `.\check.cmd` runs the same default build. All 57 tracked Lean sources are default targets. The [full verification](documents/LEAN_CHECKLIST.md#full-build-record) passed with no compiler warnings or errors and no unexpected axioms. See the [checklist](documents/LEAN_CHECKLIST.md#verification) for the verification record and [source counts](documents/LEAN_CHECKLIST.md#source-coverage).
 
 With Python 3.11 or later, run `python script/check_checklist.py` to check the target list, source inventory, declaration index and local documentation links. Add `--audit` to run the build and inspect the axiom dependencies of every compiled project constant, including private and generated declarations. The audit fails on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
 

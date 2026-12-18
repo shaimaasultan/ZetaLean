@@ -54,6 +54,10 @@ defaultTargets = [
   "PrimeMirror",
   "RectangleLock",
   "ZetaEdgeCorrelation",
+  "ZetaEdgeFold",
+  "ZetaWideFold",
+  "ZetaCycleSurplus",
+  "ZetaHalfCycle",
 ]
 
 [[require]]
@@ -271,4 +275,20 @@ srcDir = "lean"
 
 [[lean_lib]]
 name = "ZetaEdgeCorrelation"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "ZetaEdgeFold"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "ZetaWideFold"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "ZetaCycleSurplus"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "ZetaHalfCycle"
 srcDir = "lean"

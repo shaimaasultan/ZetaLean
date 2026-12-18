@@ -14,6 +14,9 @@ A checked box records the statement described beside it. **Conditional** means L
 
 - [ ] **E1. Signed distinct-prime estimate.** At $h=1/(2\pi)$, prove for every $\varepsilon>0$ that eventually $I_n\le O_n+B_\varepsilon e^{\varepsilon hn}$ for some $B_\varepsilon\ge0$. The [band criterion](ZetaEdgeCorrelation.md) is equivalent to RH and covers full energy. It bypasses P1-F and P2-F.
 - [ ] **E2. Alternative sign route.** Prove eventual $I_n\le O_n$ directly from the prime weights. Either E1 or E2 suffices. The numerical sample alone cannot establish either.
+  - [ ] **E2.1.** For $q=e^{-2h}$ prove $qS_n+S_{n+4}\ge\delta$ eventually for some fixed $\delta>0$ using the actual von Mangoldt weights, or prove the exact sign directly. [Definition of the surplus](ZetaEdgeFold.md)
+  - [ ] **E2.2.** Formalize the written diagonal expansion and its implication $D_{n+4}-qD_n\to+\infty$. This supplies the premise of `paired_iff_of_increment`. The estimate alone leaves E2 open.
+- [ ] **E2-W. Wide alternative.** For $h=\pi/2$ and $q=e^{-\pi}$, prove the [full-cycle paired surplus](ZetaCycleSurplus.md) has an eventual fixed positive lower bound, or prove eventual distinct-base dominance directly. This is an alternative to E2 at the narrow width.
 - [ ] **E3. Formalize the written estimates.** Prove diagonal divergence and the relative band estimate from unconditional Chebyshev bounds. This would discharge the extra hypothesis in `sign_iff_of_diag_growth` and quantify relative cancellation. It does not imply E1.
 
 ### Proposed intermediate comparisons
@@ -204,6 +207,44 @@ Source for this section and the next two sections is [ZetaLean.lean](../lean/Zet
 - [x] Prove the outer band is nonpositive before reversing its sign. Pairs at log distance at least $3h$ vanish.
 - [x] Derive the one-sided RH equivalence and the sufficient sign test. The converse sign implication assumes diagonal divergence.
 
+### Reciprocal folding and E2
+
+[Lean module](../lean/ZetaEdgeFold.lean) · [Detailed mathematical analysis](ZetaEdgeFold.md) · [Numerical checks](../script/check_edge_fold.py)
+
+- [x] Express the weighted block through the normalized gap. Retain the interior term in the two-stage change of width.
+- [x] At fixed width prove $C_{n+4}=q C_n-S_n$ and the exact next sign test. Keep the full mean-square loss.
+- [x] **Conditional.** Prove eventual E2 from a strictly positive uniform surplus over four or eight cells. Prove the converse from RH under the diagonal increment hypothesis.
+- [x] Prove the constant-channel comparison satisfies reciprocal folding and successive composition while its cross term is positive. This tests geometry alone.
+
+### Wide folding with $q=e^{-\pi}$
+
+[Lean module](../lean/ZetaWideFold.lean) · [Detailed mathematical analysis](ZetaWideFold.md) · [Numerical checks](../script/check_wide_fold.py)
+
+- [x] Prove the calibrated width and reciprocal ratio, and bound simultaneous activity by seven powers per prime.
+- [x] Include all same-base products in $G_n$, bound $|G_n|\le7D_n$ and prove the one-sided distinct-base subexponential criterion equivalent to RH.
+- [x] Derive the four-cell and eight-cell recurrences. Prove the conditional implications from uniform positive surplus to wide E2 and from wide E2 to RH.
+
+### Full-cycle surplus
+
+[Lean module](../lean/ZetaCycleSurplus.lean) · [Detailed mathematical analysis](ZetaCycleSurplus.md)
+
+- [x] Derive $P_n=\Delta G_n-\Delta E_n$ with $\Delta X_n=X_{n+8}-e^{-2\pi}X_n$.
+- [x] Bound $|G_n-D_n|$ exponentially and prove that eventual uniform positivity is equivalent to the same test using $D_n$.
+- [x] Prove the paired criterion implies RH and prove the converse assuming $\Delta D_n\to+\infty$.
+- [x] Exhibit comparison channels with negative paired surplus at every cell despite reciprocal folding and composition.
+- [ ] Formalize the written diagonal asymptotic. This would discharge the hypothesis of the converse.
+- [ ] Establish $\Delta E_n\le\Delta D_n-\delta$ for some fixed $\delta>0$ eventually for the actual prime powers, independently of RH (E2-W).
+
+### Half-cycle phase separation
+
+[Lean module](../lean/ZetaHalfCycle.lean) · [Detailed mathematical analysis](ZetaHalfCycle.md) · [Numerical checks](../script/check_wide_fold.py)
+
+- [x] Factor each full cycle into two $\pi$ shifts and expand the paired surplus into four weighted half-cycles.
+- [x] Prove the odd-integer phase flip, the return after $2\pi$, the weighted residual with growth, and the obstruction for a pure sign flip after cell averaging.
+- [x] Derive the exact simultaneous margin for $P_n$ and $P_{n+2}$ using translated sums and differences.
+- [x] Prove the one-sided subexponential bound on $C_n+C_{n+2}$ is equivalent to RH.
+- [ ] Prove the E2-W margin $L(U)_n\ge |L(V)_n|+2\delta$ eventually for the actual distinct-prime correlations without assuming RH.
+
 ### Paper results
 
 The [paper proof plan](PAPER_PROOF_PLAN.md) distinguishes the written estimates from their Lean counterparts. The [declaration index](#declaration-index) lists each statement and its location. These tasks track the limits of the current arguments.
@@ -212,7 +253,7 @@ The [paper proof plan](PAPER_PROOF_PLAN.md) distinguishes the written estimates 
 - [ ] **Gamma and mirror tests.** Remove the horizontal uniqueness hypothesis of [GaussianBands](GaussianBands.md) or prove the required gamma reality at every relevant zero. The bounded-height calculation in the notes has limited scope.
 - [ ] **Collective cancellation.** Control the exceptional intervals in [CollectivePhase](CollectivePhase.md) and the nonzero limit in [DyadicMirror](DyadicMirror.md) if pursuing these arguments.
 - [ ] **Transfer.** Extend the exclusion near the strip edges in [MirrorStrip](MirrorStrip.md) to the required half-width. A statement at a shifted argument does not settle the original argument.
-- [x] Verify all 53 default targets and audit their compiled constants. [Full build record](#full-build-record)
+- [x] Verify all 57 default targets and audit their compiled constants. [Full build record](#full-build-record)
 
 ### Evidence that has a different status
 
@@ -234,9 +275,25 @@ The [paper proof plan](PAPER_PROOF_PLAN.md) distinguishes the written estimates 
 
 ## Verification
 
-The [Lake configuration](../lakefile.toml) and [Windows check script](../check.cmd) use one target list for all 53 Lean files. See [verification instructions](../README.md#verification). The [checklist script](../script/check_checklist.py) checks for missing or duplicate targets and can run the full build and compiled axiom audit with `python script/check_checklist.py --audit`.
+The [Lake configuration](../lakefile.toml) and [Windows check script](../check.cmd) use one target list for all 57 Lean files. See [verification instructions](../README.md#verification). The [checklist script](../script/check_checklist.py) checks for missing or duplicate targets and can run the full build and compiled axiom audit with `python script/check_checklist.py --audit`.
 
 ### Full build record
+
+**18 December 2026 · Lean and mathlib v4.24.0 · Windows.** The incremental default build passed with 23 new results in ZetaHalfCycle. The combined audit checked 57 modules and 2,872 compiled constants including generated helpers. All 1,071 individual reports and the combined audit returned only `propext`, `Classical.choice` and `Quot.sound`. The source index covers 1,342 named theorems and lemmas and 456 other declarations. The half-cycle identities are verified. E2-W remains open.
+
+### Previous 56-module build
+
+**18 December 2026 · Lean and mathlib v4.24.0 · Windows.** The incremental default build passed with 14 new results in ZetaCycleSurplus. The combined audit imported all 56 modules and checked 2,828 compiled constants including generated helpers. All 1,048 individual reports and the combined audit returned only `propext`, `Classical.choice` and `Quot.sound`. The source index covers 1,319 named theorems and lemmas and 447 other declarations. E2-W remains open for the actual weights.
+
+### Previous 55-module build
+
+**18 December 2026 · Lean and mathlib v4.24.0 · Windows.** The default build compiled ZetaWideFold with 17 new results and reused the previous 54 modules. The combined audit imported all 55 modules and checked 2,798 compiled constants, including generated helpers. All 1,034 individual reports and the combined audit returned only `propext`, `Classical.choice` and `Quot.sound`. No warnings or errors were reported in the final run. The index covers 1,305 named theorems and lemmas and 437 other declarations. Both widths still require an arithmetic bound.
+
+### Previous 54-module build
+
+**18 December 2026 · Lean and mathlib v4.24.0 · Windows.** The default build compiled ZetaEdgeFold with 20 new results and reused the 53 previously built modules. The combined audit imported all 54 modules and checked 2,760 compiled constants including generated helpers. All 1,017 individual reports and the combined audit returned only `propext`, `Classical.choice` and `Quot.sound`. No warnings or errors were reported. The index covers 1,288 named theorems and lemmas and 431 other declarations. E2 and A5.2 remain open.
+
+### Previous 53-module build
 
 **17 December 2026 · Lean and mathlib v4.24.0 · Windows.** The default build compiled ZetaEdgeCorrelation with 27 new results and reused the previously built 52 project modules. The combined audit imported all 53 modules together and checked 2,711 compiled constants, including private and generated helpers. All 997 individual reports and the combined audit listed only `propext`, `Classical.choice` and `Quot.sound`. No compiler warnings or errors were reported. The source index covers 1,268 named theorems and lemmas and 424 other declarations. A5.2 remains open.
 
@@ -273,7 +330,7 @@ Counts cover named declarations in tracked Lean source. A report counts a `#prin
 
 | Scope | Files | Theorems and lemmas | Other declarations | Axiom reports |
 |---|---:|---:|---:|---:|
-| Default targets | 53 | 1268 | 424 | 997 |
+| Default targets | 57 | 1342 | 456 | 1071 |
 
 ## Declaration index
 
@@ -1323,11 +1380,87 @@ Expand a file to see results in source order and a separate list of definitions,
 
 </details>
 
+[ZetaEdgeFold.lean](../lean/ZetaEdgeFold.lean) · [E2 under reciprocal folding and successive refinement](ZetaEdgeFold.md)
+
+<details>
+<summary>ZetaEdgeFold — 20 results, 7 other declarations, 20 axiom reports</summary>
+
+**Results**
+
+- [`e2_iff_sign`](../lean/ZetaEdgeFold.lean#L10) · [`rh_of_e2`](../lean/ZetaEdgeFold.lean#L13) · [`input_weighted`](../lean/ZetaEdgeFold.lean#L19) · [`input_composition`](../lean/ZetaEdgeFold.lean#L31) · [`input_cont`](../lean/ZetaEdgeFold.lean#L39)
+- [`edge_mix`](../lean/ZetaEdgeFold.lean#L44) · [`edge_step`](../lean/ZetaEdgeFold.lean#L57) · [`signed_step`](../lean/ZetaEdgeFold.lean#L75) · [`next_sign`](../lean/ZetaEdgeFold.lean#L82) · [`four_step_sign`](../lean/ZetaEdgeFold.lean#L88)
+- [`e2_of_slack`](../lean/ZetaEdgeFold.lean#L119) · [`two_steps`](../lean/ZetaEdgeFold.lean#L126) · [`slack_iff_of_increment`](../lean/ZetaEdgeFold.lean#L134) · [`e2_of_two_steps`](../lean/ZetaEdgeFold.lean#L159) · [`paired_of_single`](../lean/ZetaEdgeFold.lean#L180)
+- [`paired_iff_of_increment`](../lean/ZetaEdgeFold.lean#L188) · [`flat_reciprocal`](../lean/ZetaEdgeFold.lean#L203) · [`flat_step`](../lean/ZetaEdgeFold.lean#L211) · [`flat_composition`](../lean/ZetaEdgeFold.lean#L217) · [`flat_cross_positive`](../lean/ZetaEdgeFold.lean#L223)
+
+**Other declarations**
+
+- [`E2`](../lean/ZetaEdgeFold.lean#L8) · [`input`](../lean/ZetaEdgeFold.lean#L17) · [`diag`](../lean/ZetaEdgeFold.lean#L51) · [`cost`](../lean/ZetaEdgeFold.lean#L53) · [`slack`](../lean/ZetaEdgeFold.lean#L72)
+- [`flatV`](../lean/ZetaEdgeFold.lean#L200) · [`flatR`](../lean/ZetaEdgeFold.lean#L201)
+
+</details>
+
+[ZetaWideFold.lean](../lean/ZetaWideFold.lean) · [Wide folding at $h=\pi/2$](ZetaWideFold.md)
+
+<details>
+<summary>ZetaWideFold — 17 results, 6 other declarations, 17 axiom reports</summary>
+
+**Results**
+
+- [`pos`](../lean/ZetaWideFold.lean#L11) · [`ratio`](../lean/ZetaWideFold.lean#L13) · [`calibration`](../lean/ZetaWideFold.lean#L18) · [`overlap_range`](../lean/ZetaWideFold.lean#L28) · [`active_card`](../lean/ZetaWideFold.lean#L37)
+- [`same_bound`](../lean/ZetaWideFold.lean#L73) · [`same_cont`](../lean/ZetaWideFold.lean#L102) · [`group_bound`](../lean/ZetaWideFold.lean#L113) · [`wide_split`](../lean/ZetaWideFold.lean#L124) · [`group_subexp`](../lean/ZetaWideFold.lean#L163)
+- [`distinct_iff_rh`](../lean/ZetaWideFold.lean#L171) · [`wide_sign`](../lean/ZetaWideFold.lean#L192) · [`rh_of_wide`](../lean/ZetaWideFold.lean#L195) · [`wide_step`](../lean/ZetaWideFold.lean#L202) · [`wide_pair`](../lean/ZetaWideFold.lean#L209)
+- [`wide_of_surplus`](../lean/ZetaWideFold.lean#L215) · [`wide_of_pair`](../lean/ZetaWideFold.lean#L221)
+
+**Other declarations**
+
+- [`h`](../lean/ZetaWideFold.lean#L9) · [`active`](../lean/ZetaWideFold.lean#L34) · [`sameAt`](../lean/ZetaWideFold.lean#L70) · [`groupEnergy`](../lean/ZetaWideFold.lean#L99) · [`WideE2`](../lean/ZetaWideFold.lean#L190)
+- [`surplus`](../lean/ZetaWideFold.lean#L200)
+
+</details>
+
+[ZetaCycleSurplus.lean](../lean/ZetaCycleSurplus.lean) · [E2-W and the full-cycle surplus](ZetaCycleSurplus.md)
+
+<details>
+<summary>ZetaCycleSurplus — 14 results, 10 other declarations, 14 axiom reports</summary>
+
+**Results**
+
+- [`full_cycle`](../lean/ZetaCycleSurplus.lean#L8) · [`paired_rh`](../lean/ZetaCycleSurplus.lean#L13) · [`paired_identity`](../lean/ZetaCycleSurplus.lean#L19) · [`shared_base_small`](../lean/ZetaCycleSurplus.lean#L25) · [`small_card`](../lean/ZetaCycleSurplus.lean#L50)
+- [`small_square`](../lean/ZetaCycleSurplus.lean#L77) · [`off_small`](../lean/ZetaCycleSurplus.lean#L106) · [`point_correction`](../lean/ZetaCycleSurplus.lean#L116) · [`correction`](../lean/ZetaCycleSurplus.lean#L177) · [`err_limit`](../lean/ZetaCycleSurplus.lean#L191)
+- [`paired_iff`](../lean/ZetaCycleSurplus.lean#L202) · [`flat_paired_negative`](../lean/ZetaCycleSurplus.lean#L228) · [`paired_error`](../lean/ZetaCycleSurplus.lean#L238) · [`bare_iff`](../lean/ZetaCycleSurplus.lean#L248)
+
+**Other declarations**
+
+- [`paired`](../lean/ZetaCycleSurplus.lean#L10) · [`PositivePairs`](../lean/ZetaCycleSurplus.lean#L11) · [`increment`](../lean/ZetaCycleSurplus.lean#L17) · [`small`](../lean/ZetaCycleSurplus.lean#L45) · [`bases`](../lean/ZetaCycleSurplus.lean#L48)
+- [`unitBound`](../lean/ZetaCycleSurplus.lean#L75) · [`off`](../lean/ZetaCycleSurplus.lean#L103) · [`err`](../lean/ZetaCycleSurplus.lean#L175) · [`flatCross`](../lean/ZetaCycleSurplus.lean#L226) · [`bare`](../lean/ZetaCycleSurplus.lean#L236)
+
+</details>
+
+[ZetaHalfCycle.lean](../lean/ZetaHalfCycle.lean) · [Half-cycle separation at $\pi$](ZetaHalfCycle.md)
+
+<details>
+<summary>ZetaHalfCycle — 23 results, 9 other declarations, 23 axiom reports</summary>
+
+**Results**
+
+- [`half_cell`](../lean/ZetaHalfCycle.lean#L10) · [`half_ratio`](../lean/ZetaHalfCycle.lean#L15) · [`half_join`](../lean/ZetaHalfCycle.lean#L22) · [`four_halves`](../lean/ZetaHalfCycle.lean#L27) · [`paired_endpoint`](../lean/ZetaHalfCycle.lean#L32)
+- [`wave_shift`](../lean/ZetaHalfCycle.lean#L39) · [`odd_shift`](../lean/ZetaHalfCycle.lean#L42) · [`odd_return`](../lean/ZetaHalfCycle.lean#L52) · [`beat_flip`](../lean/ZetaHalfCycle.lean#L59) · [`beat_weighted`](../lean/ZetaHalfCycle.lean#L64)
+- [`sum_credit`](../lean/ZetaHalfCycle.lean#L74) · [`diff_credit`](../lean/ZetaHalfCycle.lean#L80) · [`phase_margin`](../lean/ZetaHalfCycle.lean#L86) · [`phase_iff`](../lean/ZetaHalfCycle.lean#L92) · [`flip_obstruction`](../lean/ZetaHalfCycle.lean#L101)
+- [`no_pure_flip`](../lean/ZetaHalfCycle.lean#L111) · [`mean_flip`](../lean/ZetaHalfCycle.lean#L119) · [`mean_obstruction`](../lean/ZetaHalfCycle.lean#L124) · [`shift_two`](../lean/ZetaHalfCycle.lean#L128) · [`sum_iff_rh`](../lean/ZetaHalfCycle.lean#L141)
+- [`sum_forces_pairs`](../lean/ZetaHalfCycle.lean#L162) · [`weighted_shift`](../lean/ZetaHalfCycle.lean#L168) · [`weighted_lock`](../lean/ZetaHalfCycle.lean#L176)
+
+**Other declarations**
+
+- [`r`](../lean/ZetaHalfCycle.lean#L8) · [`half`](../lean/ZetaHalfCycle.lean#L20) · [`wave`](../lean/ZetaHalfCycle.lean#L37) · [`beat`](../lean/ZetaHalfCycle.lean#L57) · [`pairSum`](../lean/ZetaHalfCycle.lean#L70)
+- [`pairDiff`](../lean/ZetaHalfCycle.lean#L71) · [`credit`](../lean/ZetaHalfCycle.lean#L72) · [`beatMean`](../lean/ZetaHalfCycle.lean#L116) · [`growingBeat`](../lean/ZetaHalfCycle.lean#L166)
+
+</details>
+
 ## File inventory
 
-All 195 tracked files are covered. The 53 Lean files are linked in the [declaration index](#declaration-index). The remaining files are listed below.
+All 205 tracked files are covered. The 57 Lean files are linked in the [declaration index](#declaration-index). The remaining files are listed below.
 
-### Documents (81)
+### Documents (85)
 
 - [`A Kernel–Lattice Criterion Equivalent to the Riemann Hypothesis2.pdf`](A%20Kernel%E2%80%93Lattice%20Criterion%20Equivalent%20to%20the%20Riemann%20Hypothesis2.pdf)
 - [`AlternatingLock.md`](AlternatingLock.md)
@@ -1408,10 +1541,14 @@ All 195 tracked files are covered. The 53 Lean files are linked in the [declarat
 - [`TorusSine.md`](TorusSine.md)
 - [`TwoResidues.md`](TwoResidues.md)
 - [`XiCancellation.md`](XiCancellation.md)
+- [`ZetaCycleSurplus.md`](ZetaCycleSurplus.md)
 - [`ZetaEdgeCorrelation.md`](ZetaEdgeCorrelation.md)
+- [`ZetaEdgeFold.md`](ZetaEdgeFold.md)
+- [`ZetaHalfCycle.md`](ZetaHalfCycle.md)
+- [`ZetaWideFold.md`](ZetaWideFold.md)
 - [`continuum2.pdf`](continuum2.pdf)
 
-### Scripts (47)
+### Scripts (49)
 
 - [`check_alternating_lock.py`](../script/check_alternating_lock.py)
 - [`check_centered_wave.py`](../script/check_centered_wave.py)
@@ -1419,6 +1556,7 @@ All 195 tracked files are covered. The 53 Lean files are linked in the [declarat
 - [`check_collective.py`](../script/check_collective.py)
 - [`check_completion_correction.py`](../script/check_completion_correction.py)
 - [`check_edge_correlation.py`](../script/check_edge_correlation.py)
+- [`check_edge_fold.py`](../script/check_edge_fold.py)
 - [`check_energy.py`](../script/check_energy.py)
 - [`check_fold_entries.py`](../script/check_fold_entries.py)
 - [`check_fold_joint.py`](../script/check_fold_joint.py)
@@ -1458,6 +1596,7 @@ All 195 tracked files are covered. The 53 Lean files are linked in the [declarat
 - [`check_signed_cells.py`](../script/check_signed_cells.py)
 - [`check_six_cells.py`](../script/check_six_cells.py)
 - [`check_transfer.py`](../script/check_transfer.py)
+- [`check_wide_fold.py`](../script/check_wide_fold.py)
 - [`check_zero_pairs.py`](../script/check_zero_pairs.py)
 - [`theta_check.py`](../script/theta_check.py)
 
