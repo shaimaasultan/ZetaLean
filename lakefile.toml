@@ -1,6 +1,59 @@
 name = "ZetaLean"
 version = "0.1.0"
-defaultTargets = ["ZetaLean", "NormalizedEnergy", "ArithmeticGrowth", "PrimeRefinement", "PrimeCrossTerms", "PrimeJoint", "PrimeCorrelation", "PrimeSingle", "PrimeScale", "PrimeLoss", "PrimeShift", "GammaCells", "PrimeCycles", "PrimeFold", "PrimeError", "FullPowers", "PowerPairs", "GammaMismatch", "AnalyticInputs", "ZetaGrowth", "ZetaZeros", "ZetaContour", "ZetaLogDeriv", "ZetaResidue", "ZetaExplicit", "ZetaHigher", "ZetaFinal"]
+defaultTargets = [
+  "ZetaLean",
+  "NormalizedEnergy",
+  "ArithmeticGrowth",
+  "PrimeRefinement",
+  "PrimeCrossTerms",
+  "PrimeJoint",
+  "PrimeCorrelation",
+  "PrimeSingle",
+  "PrimeScale",
+  "PrimeLoss",
+  "PrimeShift",
+  "GammaCells",
+  "PrimeCycles",
+  "PrimeFold",
+  "PrimeError",
+  "FullPowers",
+  "PowerPairs",
+  "GammaMismatch",
+  "AnalyticInputs",
+  "ZetaGrowth",
+  "ZetaZeros",
+  "ZetaContour",
+  "ZetaLogDeriv",
+  "ZetaResidue",
+  "ZetaExplicit",
+  "ZetaHigher",
+  "ZetaFinal",
+  "CotangentPhase",
+  "CenteredWave",
+  "StandingLock",
+  "TwoResidues",
+  "FoldBridge",
+  "GammaLock",
+  "AlternatingLock",
+  "CollectivePhase",
+  "DiscreteLock",
+  "DyadicMirror",
+  "EvenWeight",
+  "FirstPair",
+  "FoldShift",
+  "FoldSlope",
+  "GaussianBands",
+  "ShiftTest",
+  "GaussianFold",
+  "GaussianGamma",
+  "HalfTransfer",
+  "MirrorInverse",
+  "MirrorStrip",
+  "OddAlignment",
+  "PaperKernel",
+  "PrimeMirror",
+  "RectangleLock",
+]
 
 [[require]]
 name = "mathlib"
@@ -9,108 +62,208 @@ rev = "v4.24.0"
 
 [[lean_lib]]
 name = "ZetaLean"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "NormalizedEnergy"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "ArithmeticGrowth"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "PrimeRefinement"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "PrimeCrossTerms"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "PrimeJoint"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "PrimeCorrelation"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "PrimeSingle"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "PrimeScale"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "PrimeLoss"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "PrimeShift"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "GammaCells"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "PrimeCycles"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "PrimeFold"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "PrimeError"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "FullPowers"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "PowerPairs"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "GammaMismatch"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "AnalyticInputs"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "ZetaGrowth"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "ZetaZeros"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "ZetaContour"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "ZetaLogDeriv"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "ZetaResidue"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "ZetaExplicit"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "ZetaHigher"
-
 srcDir = "lean"
+
 [[lean_lib]]
 name = "ZetaFinal"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "CotangentPhase"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "CenteredWave"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "StandingLock"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "TwoResidues"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "FoldBridge"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "GammaLock"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "AlternatingLock"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "CollectivePhase"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "DiscreteLock"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "DyadicMirror"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "EvenWeight"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "FirstPair"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "FoldShift"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "FoldSlope"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "GaussianBands"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "ShiftTest"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "GaussianFold"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "GaussianGamma"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "HalfTransfer"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "MirrorInverse"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "MirrorStrip"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "OddAlignment"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "PaperKernel"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "PrimeMirror"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "RectangleLock"
 srcDir = "lean"

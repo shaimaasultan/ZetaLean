@@ -4,7 +4,7 @@
 
 **RH remains open at A5.2.** [ZetaFinal](../lean/ZetaFinal.lean) completes the conditional assembly. A1–A4 supply the analytic inputs. Either of the two remaining arithmetic estimates at some positive width is equivalent to RH. The projected comparisons below are possible intermediate steps.
 
-[Source coverage](#source-coverage) · [Default targets](#default-targets) · [Additional Lean sources](#additional-lean-sources) · [All tracked files](#file-inventory) · [Paper proof plan](PAPER_PROOF_PLAN.md)
+[Source coverage](#source-coverage) · [Default targets](#default-targets) · [Paper results](#paper-results) · [All tracked files](#file-inventory) · [Paper proof plan](PAPER_PROOF_PLAN.md)
 
 A checked box records the statement described beside it. **Conditional** means Lean proves an implication or equivalence with explicit hypotheses. The hypotheses may still be open. **Written** and **numerical** results are tracked separately. Unchecked boxes describe work still to do. The different routes are alternatives.
 
@@ -189,15 +189,15 @@ Source for this section and the next two sections is [ZetaLean.lean](../lean/Zet
 - [x] Prove that the common Gamma phase preserves both costs and that the calibrated joint comparison is equivalent to P1-F. Relate the comparison to the signed distinct-prime test.
 - [x] **Conditional.** Bound angular cost by the Gram determinant for nonpositive inner product. Derive eventual contraction from the three explicit hypotheses of `eventual_gram`.
 
-### Paper results outside the default build
+### Paper results
 
-The [paper proof plan](PAPER_PROOF_PLAN.md) distinguishes the written estimates from their Lean counterparts. The [additional source index](#additional-lean-sources) lists each statement and its location. These tasks track the limits of the current arguments.
+The [paper proof plan](PAPER_PROOF_PLAN.md) distinguishes the written estimates from their Lean counterparts. The [declaration index](#declaration-index) lists each statement and its location. These tasks track the limits of the current arguments.
 
 - [ ] **Fixed lattice and residues.** Establish the required interval bound for the actual zero contributions in [StandingLock](../lean/StandingLock.lean) or discharge the two tests in [TwoResidues](TwoResidues.md). The equivalences alone leave the bound open.
 - [ ] **Gamma and mirror tests.** Remove the horizontal uniqueness hypothesis of [GaussianBands](GaussianBands.md) or prove the required gamma reality at every relevant zero. The bounded-height calculation in the notes has limited scope.
 - [ ] **Collective cancellation.** Control the exceptional intervals in [CollectivePhase](CollectivePhase.md) and the nonzero limit in [DyadicMirror](DyadicMirror.md) if pursuing these arguments.
 - [ ] **Transfer.** Extend the exclusion near the strip edges in [MirrorStrip](MirrorStrip.md) to the required half-width. A statement at a shifted argument does not settle the original argument.
-- [ ] Check all additional Lean modules with their local dependencies before reporting a project-wide build.
+- [x] Verify all 52 default targets and audit their compiled constants. [Full build record](#full-build-record)
 
 ### Evidence that has a different status
 
@@ -218,29 +218,42 @@ The [paper proof plan](PAPER_PROOF_PLAN.md) distinguishes the written estimates 
 
 ## Verification
 
-The [Lake configuration](../lakefile.toml) and [Windows check script](../check.cmd) cover the default modules. See [verification instructions](../README.md#verification). The other Lean files are indexed separately. A listed declaration records what the source states, including any hypotheses.
+The [Lake configuration](../lakefile.toml) and [Windows check script](../check.cmd) use one target list for all 52 Lean files. See [verification instructions](../README.md#verification). The [checklist script](../script/check_checklist.py) checks for missing or duplicate targets and can run the full build and compiled axiom audit with `python script/check_checklist.py --audit`.
+
+### Full build record
+
+**17 December 2026 · Lean and mathlib v4.24.0 · Windows.** The first `lake build` in this checkout compiled all 52 project modules from source in a fresh project build directory. The external packages came from an existing local cache with the same dependency manifest. No project proof files were changed.
+
+| Check | Result |
+|---|---|
+| Project modules | 52 of 52 built, including all 25 newly added default targets |
+| Compiler diagnostics | 0 errors and 0 warnings |
+| Individual reports | All 970 matched the expected axioms, with the report count checked per source file |
+| Combined import and dependency audit | All 52 modules loaded together. Lean collected dependencies for 2,656 compiled constants, including private and generated helpers |
+| Windows entry point | `check.cmd` passed on the built project |
+| Checklist | 1,241 named theorems and lemmas, 414 other named declarations, all tracked files indexed |
+
+Both the individual reports and the combined audit returned only `propext`, `Classical.choice` and `Quot.sound`. The 2,656 compiled constants include compiler-generated declarations and are not a count of named theorems. Lean checked each statement with its stated hypotheses. **A5.2 remains open.**
 
 ### Earlier build records
 
-The previous checklist records a dependency audit of 931 declarations through GammaMismatch and separate compiler checks of the nine later default modules through ZetaFinal. The reported axioms were `propext`, `Classical.choice` and `Quot.sound`. The recorded Windows batch run ended at ZetaExplicit with 831 reports. These records predate the directory reorganization. The current inventory was checked against source without repeating those builds.
+The previous checklist records a dependency audit of 931 declarations through GammaMismatch and separate compiler checks of the nine later default modules through ZetaFinal. The reported axioms were `propext`, `Classical.choice` and `Quot.sound`. The recorded Windows batch run ended at ZetaExplicit with 831 reports. These records predate the directory reorganization.
 
 ### Updating this checklist
 
 - [ ] Review new results, their hypotheses and the open steps above. Link the detailed mathematical notes and distinguish numerical evidence.
 - [ ] Stage newly added files so `git ls-files` includes them. From the repository root run `python script/check_checklist.py --write`, then `python script/check_checklist.py` with Python 3.11 or later. The [index script](../script/check_checklist.py) refreshes only the generated sections below and checks local links in this checklist and the README.
-- [ ] Run the applicable Lean checks and record their scope and axiom output separately.
+- [ ] Run `python script/check_checklist.py --audit` and refresh the full build record with the results.
 
 <!-- generated by script/check_checklist.py -->
 
 ## Source coverage
 
-Counts cover named declarations in tracked Lean source. A report counts a `#print axioms` command. Neither source counts nor reports certify a fresh build. The additional modules are outside the default targets in [lakefile.toml](../lakefile.toml).
+Counts cover named declarations in tracked Lean source. A report counts a `#print axioms` command. Neither source counts nor reports certify a fresh build. All tracked Lean modules are default targets in [lakefile.toml](../lakefile.toml).
 
 | Scope | Files | Theorems and lemmas | Other declarations | Axiom reports |
 |---|---:|---:|---:|---:|
-| Default targets | 27 | 1066 | 370 | 841 |
-| Additional sources | 25 | 175 | 44 | 129 |
-| All Lean sources | 52 | 1241 | 414 | 970 |
+| Default targets | 52 | 1241 | 414 | 970 |
 
 ## Declaration index
 
@@ -893,21 +906,19 @@ Expand a file to see results in source order and a separate list of definitions,
 
 </details>
 
-### Additional Lean sources
-
-[AlternatingLock.lean](../lean/AlternatingLock.lean) · [Alternating cancellation on a horizontal band](AlternatingLock.md)
+[CotangentPhase.lean](../lean/CotangentPhase.lean) · [From the reflected cotangents to a discrete lock](CotangentPhase.md)
 
 <details>
-<summary>AlternatingLock — 6 results, 2 other declarations, 5 axiom reports</summary>
+<summary>CotangentPhase — 9 results, 3 other declarations, 6 axiom reports</summary>
 
 **Results**
 
-- [`scale_formula`](../lean/AlternatingLock.lean#L12) · [`scale_pos`](../lean/AlternatingLock.lean#L21) · [`both_vanish`](../lean/AlternatingLock.lean#L32) · [`balance_from_certificate`](../lean/AlternatingLock.lean#L38) · [`projected_bound`](../lean/AlternatingLock.lean#L54)
-- [`two_moments`](../lean/AlternatingLock.lean#L64)
+- [`pair_identities`](../lean/CotangentPhase.lean#L12) · [`odd_signal`](../lean/CotangentPhase.lean#L19) · [`derivative`](../lean/CotangentPhase.lean#L30) · [`cotangent_rule`](../lean/CotangentPhase.lean#L37) · [`reflected`](../lean/CotangentPhase.lean#L44)
+- [`node_lock`](../lean/CotangentPhase.lean#L52) · [`fixed_grid`](../lean/CotangentPhase.lean#L60) · [`nonreal`](../lean/CotangentPhase.lean#L68) · [`mode`](../lean/CotangentPhase.lean#L78)
 
 **Other declarations**
 
-- [`latticeB`](../lean/AlternatingLock.lean#L10) · [`scaleValue`](../lean/AlternatingLock.lean#L29)
+- [`cot`](../lean/CotangentPhase.lean#L10) · [`W`](../lean/CotangentPhase.lean#L27) · [`H`](../lean/CotangentPhase.lean#L28)
 
 </details>
 
@@ -927,6 +938,86 @@ Expand a file to see results in source order and a separate list of definitions,
 
 </details>
 
+[StandingLock.lean](../lean/StandingLock.lean)
+
+<details>
+<summary>StandingLock — 4 results, 2 other declarations, 4 axiom reports</summary>
+
+**Results**
+
+- [`first_node_iff`](../lean/StandingLock.lean#L16) · [`residue_pair`](../lean/StandingLock.lean#L40) · [`residue_lock_iff`](../lean/StandingLock.lean#L53) · [`rh_iff_residue_lock`](../lean/StandingLock.lean#L65)
+
+**Other declarations**
+
+- [`inSegment`](../lean/StandingLock.lean#L14) · [`residueLock`](../lean/StandingLock.lean#L36)
+
+</details>
+
+[TwoResidues.lean](../lean/TwoResidues.lean) · [The two residues on the fixed centered lattice](TwoResidues.md)
+
+<details>
+<summary>TwoResidues — 11 results, 3 other declarations, 7 axiom reports</summary>
+
+**Results**
+
+- [`standing_components`](../lean/TwoResidues.lean#L14) · [`standing_size`](../lean/TwoResidues.lean#L28) · [`actual_pair`](../lean/TwoResidues.lean#L43) · [`pair_values`](../lean/TwoResidues.lean#L50) · [`phase_exact`](../lean/TwoResidues.lean#L57)
+- [`size_exact`](../lean/TwoResidues.lean#L62) · [`phase_test`](../lean/TwoResidues.lean#L67) · [`size_test`](../lean/TwoResidues.lean#L74) · [`off_line_gap`](../lean/TwoResidues.lean#L82) · [`two_tests`](../lean/TwoResidues.lean#L99)
+- [`rh_iff_two_tests`](../lean/TwoResidues.lean#L114)
+
+**Other declarations**
+
+- [`displacement`](../lean/TwoResidues.lean#L11) · [`phaseSine`](../lean/TwoResidues.lean#L12) · [`PairAt`](../lean/TwoResidues.lean#L39)
+
+</details>
+
+[FoldBridge.lean](../lean/FoldBridge.lean) · [What the folding papers supply for the two residues](FoldBridge.md)
+
+<details>
+<summary>FoldBridge — 8 results, 1 other declarations, 6 axiom reports</summary>
+
+**Results**
+
+- [`fold_identity`](../lean/FoldBridge.lean#L15) · [`gap_zero`](../lean/FoldBridge.lean#L33) · [`gap_bound`](../lean/FoldBridge.lean#L40) · [`fold_residue_gap`](../lean/FoldBridge.lean#L46) · [`fold_iff_both`](../lean/FoldBridge.lean#L55)
+- [`right_well_suffices`](../lean/FoldBridge.lean#L61) · [`pair_slope`](../lean/FoldBridge.lean#L79) · [`negative_inside_disk`](../lean/FoldBridge.lean#L85)
+
+**Other declarations**
+
+- [`foldGap`](../lean/FoldBridge.lean#L12)
+
+</details>
+
+[GammaLock.lean](../lean/GammaLock.lean) · [The half-argument gamma factors and the alternating cotangent lattice](GammaLock.md)
+
+<details>
+<summary>GammaLock — 7 results, 2 other declarations, 3 axiom reports</summary>
+
+**Results**
+
+- [`half_gamma`](../lean/GammaLock.lean#L11) · [`half_balance`](../lean/GammaLock.lean#L14) · [`sine_vertical`](../lean/GammaLock.lean#L24) · [`gamma_real_iff`](../lean/GammaLock.lean#L37) · [`gamma_residue_iff`](../lean/GammaLock.lean#L51)
+- [`tail_at_zero`](../lean/GammaLock.lean#L60) · [`tail_balance_iff`](../lean/GammaLock.lean#L65)
+
+**Other declarations**
+
+- [`halfGamma`](../lean/GammaLock.lean#L9) · [`tailValue`](../lean/GammaLock.lean#L58)
+
+</details>
+
+[AlternatingLock.lean](../lean/AlternatingLock.lean) · [Alternating cancellation on a horizontal band](AlternatingLock.md)
+
+<details>
+<summary>AlternatingLock — 6 results, 2 other declarations, 5 axiom reports</summary>
+
+**Results**
+
+- [`scale_formula`](../lean/AlternatingLock.lean#L12) · [`scale_pos`](../lean/AlternatingLock.lean#L21) · [`both_vanish`](../lean/AlternatingLock.lean#L32) · [`balance_from_certificate`](../lean/AlternatingLock.lean#L38) · [`projected_bound`](../lean/AlternatingLock.lean#L54)
+- [`two_moments`](../lean/AlternatingLock.lean#L64)
+
+**Other declarations**
+
+- [`latticeB`](../lean/AlternatingLock.lean#L10) · [`scaleValue`](../lean/AlternatingLock.lean#L29)
+
+</details>
+
 [CollectivePhase.lean](../lean/CollectivePhase.lean) · [Controlling distinct odd products with the mirror cell](CollectivePhase.md)
 
 <details>
@@ -935,22 +1026,6 @@ Expand a file to see results in source order and a separate list of definitions,
 **Results**
 
 - [`phase_rows`](../lean/CollectivePhase.lean#L7) · [`phase_nonzero`](../lean/CollectivePhase.lean#L29)
-
-</details>
-
-[CotangentPhase.lean](../lean/CotangentPhase.lean) · [From the reflected cotangents to a discrete lock](CotangentPhase.md)
-
-<details>
-<summary>CotangentPhase — 9 results, 3 other declarations, 6 axiom reports</summary>
-
-**Results**
-
-- [`pair_identities`](../lean/CotangentPhase.lean#L12) · [`odd_signal`](../lean/CotangentPhase.lean#L19) · [`derivative`](../lean/CotangentPhase.lean#L30) · [`cotangent_rule`](../lean/CotangentPhase.lean#L37) · [`reflected`](../lean/CotangentPhase.lean#L44)
-- [`node_lock`](../lean/CotangentPhase.lean#L52) · [`fixed_grid`](../lean/CotangentPhase.lean#L60) · [`nonreal`](../lean/CotangentPhase.lean#L68) · [`mode`](../lean/CotangentPhase.lean#L78)
-
-**Other declarations**
-
-- [`cot`](../lean/CotangentPhase.lean#L10) · [`W`](../lean/CotangentPhase.lean#L27) · [`H`](../lean/CotangentPhase.lean#L28)
 
 </details>
 
@@ -1015,22 +1090,6 @@ Expand a file to see results in source order and a separate list of definitions,
 
 </details>
 
-[FoldBridge.lean](../lean/FoldBridge.lean) · [What the folding papers supply for the two residues](FoldBridge.md)
-
-<details>
-<summary>FoldBridge — 8 results, 1 other declarations, 6 axiom reports</summary>
-
-**Results**
-
-- [`fold_identity`](../lean/FoldBridge.lean#L15) · [`gap_zero`](../lean/FoldBridge.lean#L33) · [`gap_bound`](../lean/FoldBridge.lean#L40) · [`fold_residue_gap`](../lean/FoldBridge.lean#L46) · [`fold_iff_both`](../lean/FoldBridge.lean#L55)
-- [`right_well_suffices`](../lean/FoldBridge.lean#L61) · [`pair_slope`](../lean/FoldBridge.lean#L79) · [`negative_inside_disk`](../lean/FoldBridge.lean#L85)
-
-**Other declarations**
-
-- [`foldGap`](../lean/FoldBridge.lean#L12)
-
-</details>
-
 [FoldShift.lean](../lean/FoldShift.lean) · [Figure 1, the extra half-shift and the folded increment](FoldShift.md)
 
 <details>
@@ -1059,22 +1118,6 @@ Expand a file to see results in source order and a separate list of definitions,
 
 </details>
 
-[GammaLock.lean](../lean/GammaLock.lean) · [The half-argument gamma factors and the alternating cotangent lattice](GammaLock.md)
-
-<details>
-<summary>GammaLock — 7 results, 2 other declarations, 3 axiom reports</summary>
-
-**Results**
-
-- [`half_gamma`](../lean/GammaLock.lean#L11) · [`half_balance`](../lean/GammaLock.lean#L14) · [`sine_vertical`](../lean/GammaLock.lean#L24) · [`gamma_real_iff`](../lean/GammaLock.lean#L37) · [`gamma_residue_iff`](../lean/GammaLock.lean#L51)
-- [`tail_at_zero`](../lean/GammaLock.lean#L60) · [`tail_balance_iff`](../lean/GammaLock.lean#L65)
-
-**Other declarations**
-
-- [`halfGamma`](../lean/GammaLock.lean#L9) · [`tailValue`](../lean/GammaLock.lean#L58)
-
-</details>
-
 [GaussianBands.lean](../lean/GaussianBands.lean) · [When the alternating Gaussian integral forces gamma reality](GaussianBands.md)
 
 <details>
@@ -1083,6 +1126,22 @@ Expand a file to see results in source order and a separate list of definitions,
 **Results**
 
 - [`gamma_from_horizontal_count`](../lean/GaussianBands.lean#L10) · [`moment_step`](../lean/GaussianBands.lean#L29)
+
+</details>
+
+[ShiftTest.lean](../lean/ShiftTest.lean) · [Which shifts preserve the alternating lattice test?](ShiftTest.md)
+
+<details>
+<summary>ShiftTest — 9 results, 1 other declarations, 6 axiom reports</summary>
+
+**Results**
+
+- [`sine_variations`](../lean/ShiftTest.lean#L7) · [`centered_cot`](../lean/ShiftTest.lean#L15) · [`two_ne_one`](../lean/ShiftTest.lean#L22) · [`shifted_nonzero`](../lean/ShiftTest.lean#L30) · [`both_shifts`](../lean/ShiftTest.lean#L53)
+- [`homogeneous_lock`](../lean/ShiftTest.lean#L57) · [`clean_cross`](../lean/ShiftTest.lean#L67) · [`clean_zero_iff`](../lean/ShiftTest.lean#L74) · [`clean_center`](../lean/ShiftTest.lean#L100)
+
+**Other declarations**
+
+- [`clean`](../lean/ShiftTest.lean#L64)
 
 </details>
 
@@ -1220,54 +1279,6 @@ Expand a file to see results in source order and a separate list of definitions,
 **Other declarations**
 
 - [`oddPart`](../lean/RectangleLock.lean#L9) · [`evenPart`](../lean/RectangleLock.lean#L10) · [`rectangle`](../lean/RectangleLock.lean#L11) · [`rectangleWeight`](../lean/RectangleLock.lean#L51)
-
-</details>
-
-[ShiftTest.lean](../lean/ShiftTest.lean) · [Which shifts preserve the alternating lattice test?](ShiftTest.md)
-
-<details>
-<summary>ShiftTest — 9 results, 1 other declarations, 6 axiom reports</summary>
-
-**Results**
-
-- [`sine_variations`](../lean/ShiftTest.lean#L7) · [`centered_cot`](../lean/ShiftTest.lean#L15) · [`two_ne_one`](../lean/ShiftTest.lean#L22) · [`shifted_nonzero`](../lean/ShiftTest.lean#L30) · [`both_shifts`](../lean/ShiftTest.lean#L53)
-- [`homogeneous_lock`](../lean/ShiftTest.lean#L57) · [`clean_cross`](../lean/ShiftTest.lean#L67) · [`clean_zero_iff`](../lean/ShiftTest.lean#L74) · [`clean_center`](../lean/ShiftTest.lean#L100)
-
-**Other declarations**
-
-- [`clean`](../lean/ShiftTest.lean#L64)
-
-</details>
-
-[StandingLock.lean](../lean/StandingLock.lean)
-
-<details>
-<summary>StandingLock — 4 results, 2 other declarations, 4 axiom reports</summary>
-
-**Results**
-
-- [`first_node_iff`](../lean/StandingLock.lean#L16) · [`residue_pair`](../lean/StandingLock.lean#L40) · [`residue_lock_iff`](../lean/StandingLock.lean#L53) · [`rh_iff_residue_lock`](../lean/StandingLock.lean#L65)
-
-**Other declarations**
-
-- [`inSegment`](../lean/StandingLock.lean#L14) · [`residueLock`](../lean/StandingLock.lean#L36)
-
-</details>
-
-[TwoResidues.lean](../lean/TwoResidues.lean) · [The two residues on the fixed centered lattice](TwoResidues.md)
-
-<details>
-<summary>TwoResidues — 11 results, 3 other declarations, 7 axiom reports</summary>
-
-**Results**
-
-- [`standing_components`](../lean/TwoResidues.lean#L14) · [`standing_size`](../lean/TwoResidues.lean#L28) · [`actual_pair`](../lean/TwoResidues.lean#L43) · [`pair_values`](../lean/TwoResidues.lean#L50) · [`phase_exact`](../lean/TwoResidues.lean#L57)
-- [`size_exact`](../lean/TwoResidues.lean#L62) · [`phase_test`](../lean/TwoResidues.lean#L67) · [`size_test`](../lean/TwoResidues.lean#L74) · [`off_line_gap`](../lean/TwoResidues.lean#L82) · [`two_tests`](../lean/TwoResidues.lean#L99)
-- [`rh_iff_two_tests`](../lean/TwoResidues.lean#L114)
-
-**Other declarations**
-
-- [`displacement`](../lean/TwoResidues.lean#L11) · [`phaseSine`](../lean/TwoResidues.lean#L12) · [`PairAt`](../lean/TwoResidues.lean#L39)
 
 </details>
 

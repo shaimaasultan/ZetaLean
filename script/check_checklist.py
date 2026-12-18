@@ -53,48 +53,46 @@ def generate():
     config = tomllib.loads(read(ROOT / "lakefile.toml"))
     defaults = config["defaultTargets"]
     by_name = {p.stem: p for p in paths}
-    if len(paths) != len(by_name) or not set(defaults) <= by_name.keys():
-        raise ValueError("Check for missing or duplicate Lean modules")
-    extra = sorted(by_name.keys() - set(defaults))
+    libraries = [lib["name"] for lib in config["lean_lib"] if lib.get("srcDir") == "lean"]
+    expected = sorted(by_name)
+    if len(paths) != len(expected) or sorted(defaults) != expected or sorted(libraries) != expected:
+        raise ValueError("Every tracked Lean file must have exactly one library and default target")
     data = {m: source(p) for m, p in by_name.items()}
     lines = [MARK, "", "## Source coverage", "",
              "Counts cover named declarations in tracked Lean source. A report counts a "
              "`#print axioms` command. Neither source counts nor reports certify a fresh build. "
-             "The additional modules are outside the default targets in [lakefile.toml](../lakefile.toml).", "",
+             "All tracked Lean modules are default targets in [lakefile.toml](../lakefile.toml).", "",
              "| Scope | Files | Theorems and lemmas | Other declarations | Axiom reports |",
              "|---|---:|---:|---:|---:|"]
-    for label, group in [("Default targets", defaults), ("Additional sources", extra),
-                         ("All Lean sources", defaults + extra)]:
-        items = [i for m in group for i in data[m][0]]
-        count = sum(i[1] in RESULTS for i in items)
-        reports = sum(data[m][1] for m in group)
-        lines.append(f"| {label} | {len(group)} | {count} | {len(items)-count} | {reports} |")
+    items = [i for m in defaults for i in data[m][0]]
+    count = sum(i[1] in RESULTS for i in items)
+    reports = sum(data[m][1] for m in defaults)
+    lines.append(f"| Default targets | {len(defaults)} | {count} | {len(items)-count} | {reports} |")
     lines += ["", "## Declaration index", "",
               "Expand a file to see results in source order and a separate list of definitions, "
               "abbreviations and structures. The links point to the declaration lines. "
               "For hypotheses, read the statement at the link.", ""]
-    for label, group in [("Default targets", defaults), ("Additional Lean sources", extra)]:
-        lines += ["### " + label, ""]
-        for m in group:
-            path = "../" + by_name[m].relative_to(ROOT).as_posix()
-            items, reports = data[m]
-            count = sum(i[1] in RESULTS for i in items)
-            note = DOC.parent / (m + ".md")
-            link = f"[{m}.lean]({path})"
-            if note.is_file():
-                title = read(note).splitlines()[0].lstrip("# ")
-                link += f" · [{title}]({note.name})"
-            lines += [link, "", "<details>", f"<summary>{m} — {count} results, "
-                      f"{len(items)-count} other declarations, {reports} axiom reports</summary>", ""]
-            for flag, heading in [(True, "Results"), (False, "Other declarations")]:
-                links = [f"[`{name}`]({path}#L{n})" + (" (private)" if private else "")
-                         for n, kind, name, private in items if (kind in RESULTS) == flag]
-                if links:
-                    lines += ["**" + heading + "**", ""]
-                    for i in range(0, len(links), 5):
-                        lines.append("- " + " · ".join(links[i:i+5]))
-                    lines.append("")
-            lines += ["</details>", ""]
+    lines += ["### Default targets", ""]
+    for m in defaults:
+        path = "../" + by_name[m].relative_to(ROOT).as_posix()
+        items, reports = data[m]
+        count = sum(i[1] in RESULTS for i in items)
+        note = DOC.parent / (m + ".md")
+        link = f"[{m}.lean]({path})"
+        if note.is_file():
+            title = read(note).splitlines()[0].lstrip("# ")
+            link += f" · [{title}]({note.name})"
+        lines += [link, "", "<details>", f"<summary>{m} — {count} results, "
+                  f"{len(items)-count} other declarations, {reports} axiom reports</summary>", ""]
+        for flag, heading in [(True, "Results"), (False, "Other declarations")]:
+            links = [f"[`{name}`]({path}#L{n})" + (" (private)" if private else "")
+                     for n, kind, name, private in items if (kind in RESULTS) == flag]
+            if links:
+                lines += ["**" + heading + "**", ""]
+                for i in range(0, len(links), 5):
+                    lines.append("- " + " · ".join(links[i:i+5]))
+                lines.append("")
+        lines += ["</details>", ""]
     lines += ["## File inventory", "",
               f"All {len(tracked)} tracked files are covered. The {len(paths)} Lean files are linked "
               "in the [declaration index](#declaration-index). The remaining files are listed below.", ""]
@@ -129,9 +127,38 @@ def check_links(page, content, checklist):
                 raise ValueError(f"Missing heading {url}")
 
 
+def audit(modules):
+    """Import compiled modules together and audit every constant, including private helpers."""
+    imports = "".join(f"import {name}\n" for name in modules)
+    code = imports + """import Lean.Util.CollectAxioms
+open Lean
+set_option maxHeartbeats 0
+run_cmd do
+  let env ← getEnv
+  let targets := ("TARGETS".splitOn " ").map String.toName
+  let mut seen := 0
+  let mut names : Array Name := #[]
+  for i in [:env.header.moduleNames.size] do
+    if targets.contains env.header.moduleNames[i]! then
+      seen := seen + 1
+      names := names ++ env.header.moduleData[i]!.constNames
+  unless seen == targets.length do
+    throwError "Imported {seen} of {targets.length} project modules"
+  let (_, state) := ((names.forM CollectAxioms.collect).run env).run {}
+  for ax in state.axioms do
+    unless [`propext, `Classical.choice, `Quot.sound].contains ax do
+      throwError "Unexpected axiom {ax}"
+  logInfo m!"Checked {seen} modules, {names.size} compiled constants including generated helpers. Axioms {state.axioms}"
+""".replace("TARGETS", " ".join(modules))
+    path = ROOT / ".lake/build/ProjectAudit.lean"
+    path.write_text(code, encoding="utf-8")
+    subprocess.run(["lake", "env", "lean", str(path)], cwd=ROOT, check=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Replace only the generated index")
+    parser.add_argument("--audit", action="store_true", help="Build and audit all Lean modules")
     args = parser.parse_args()
     old = read(DOC)
     if MARK not in old:
@@ -144,3 +171,6 @@ if __name__ == "__main__":
     elif old != new:
         raise SystemExit("Stale checklist. Run python script/check_checklist.py --write")
     print(new.split("## Source coverage")[-1].split("## Declaration index")[0].strip())
+    if args.audit:
+        subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+        audit(tomllib.loads(read(ROOT / "lakefile.toml"))["defaultTargets"])

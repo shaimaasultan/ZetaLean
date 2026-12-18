@@ -6,7 +6,7 @@
 
 ## Paper results and research notes
 
-The [paper proof plan](documents/PAPER_PROOF_PLAN.md) covers residue tests, Gaussian mirrors, collective cancellation and strip transfer. The [additional Lean sources](documents/LEAN_CHECKLIST.md#additional-lean-sources) are indexed separately from the default build.
+The [paper proof plan](documents/PAPER_PROOF_PLAN.md) covers residue tests, Gaussian mirrors, collective cancellation and strip transfer. The [paper modules](documents/LEAN_CHECKLIST.md#paper-results) now build alongside the arithmetic modules.
 
 ## Project and arithmetic reductions
 
@@ -93,9 +93,9 @@ lake exe cache get
 lake build
 ```
 
-On Windows, run `.\check.cmd` from the same directory for the ordered module checks and inspect the axiom reports. The [source coverage table](documents/LEAN_CHECKLIST.md#source-coverage) distinguishes the 27 default modules from 25 additional Lean files. Neither command checks all 52 sources. Earlier build records are in the [checklist](documents/LEAN_CHECKLIST.md#earlier-build-records).
+On Windows, `.\check.cmd` runs the same default build. All 52 tracked Lean sources are default targets. The [full verification](documents/LEAN_CHECKLIST.md#full-build-record) passed with no compiler warnings or errors and no unexpected axioms. See the [checklist](documents/LEAN_CHECKLIST.md#verification) for the verification record and [source counts](documents/LEAN_CHECKLIST.md#source-coverage).
 
-To verify the tracked file inventory, declaration index and local links, run `python script/check_checklist.py` with Python 3.11 or later. This check reads the source and does not invoke Lean.
+With Python 3.11 or later, run `python script/check_checklist.py` to check the target list, source inventory, declaration index and local documentation links. Add `--audit` to run the build and inspect the axiom dependencies of every compiled project constant, including private and generated declarations. The audit fails on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Original paper and companion program
 
